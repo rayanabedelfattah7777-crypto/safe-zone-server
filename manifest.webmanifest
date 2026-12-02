@@ -1,0 +1,21 @@
+{
+  "name": "SAFE ZONE",
+  "short_name": "SAFE ZONE",
+  "description": "مراسلة خاصة وآمنة",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1218",
+  "theme_color": "#0b9a70",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "ar",
+  "dir": "rtl"
+}
