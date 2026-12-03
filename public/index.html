@@ -304,6 +304,14 @@ main{display:flex;flex-direction:column;min-height:0;min-width:0}
 const $=s=>document.querySelector(s),E=new TextEncoder,D=new TextDecoder,S=crypto.subtle,
       CV={name:'ECDH',namedCurve:'P-256'},AG='AES-GCM',KD={name:AG,length:256};
 
+function toSafeMsg(val){
+  if(typeof val==='string')return val;
+  if(!val)return '';
+  if(typeof Event!=='undefined'&&val instanceof Event)return '';
+  if(typeof val.message==='string')return val.message;
+  return '';
+}
+
 const I18N={
   ar:{
     dir:'rtl',send:'إرسال',msgPh:'اكتب رسالة...',addFriendPh:'أضف صديق بالـ ID أو الهاتف',
@@ -912,7 +920,7 @@ const net={
 
 function toast(t,b,f,persist){
   const x=$('#ts');x.textContent='';
-  const s=document.createElement('span');s.textContent=t;x.append(s);
+  const s=document.createElement('span');s.textContent=toSafeMsg(t);x.append(s);
   if(b){
     const k=document.createElement('button');k.textContent=b;
     k.onclick=()=>{stopRingtone();x.style.display='none';f()};
@@ -925,7 +933,7 @@ function toast(t,b,f,persist){
 function gate(h){$('#app').style.display='none';const g=$('#gate');g.style.display='grid';g.innerHTML=h}
 function ask(m){
   return new Promise(r=>{
-    const d=$('#pw');$('#pm').textContent=m;$('#pp').value='';$('#pp').type='password';d.style.display='flex';
+    const d=$('#pw');$('#pm').textContent=toSafeMsg(m);$('#pp').value='';$('#pp').type='password';d.style.display='flex';
     setTimeout(()=>$('#pp').focus(),200);
     $('#pp').onkeydown=e=>{if(e.key==='Enter')$('#po').click()};
     $('#po').onclick=()=>{d.style.display='none';r($('#pp').value)};
@@ -1007,8 +1015,8 @@ function reg(){
     m.textContent='⏳ جاري إرسال رمز التحقق...';
     try{
       const res=await net.call('request_otp',{email,purpose:'register'});
-      m.textContent=res.hint;
-    }catch(e){m.textContent='خطأ: '+e.message}
+      m.textContent=toSafeMsg(res.hint);
+    }catch(e){m.textContent='خطأ: '+toSafeMsg(e)}
   };
 
   $('#rb').onclick=async()=>{
@@ -1035,7 +1043,7 @@ function reg(){
       localStorage.setItem('sz_vault_local',JSON.stringify({k:await J(a.privateKey),v:await J(v.privateKey)}));
       await applySessionData(r,true);
       await setupPushSubscription();
-    }catch(e){m.textContent='خطأ: '+e.message}
+    }catch(e){m.textContent='خطأ: '+toSafeMsg(e)}
   };
 }
 
@@ -1057,8 +1065,8 @@ function forgotPw(){
     m.textContent='⏳ جاري الإرسال...';
     try{
       const r=await net.call('request_otp',{email,purpose:'reset'});
-      m.textContent=r.hint;
-    }catch(e){m.textContent='خطأ: '+e.message}
+      m.textContent=toSafeMsg(r.hint);
+    }catch(e){m.textContent='خطأ: '+toSafeMsg(e)}
   };
   $('#fResetBtn').onclick=async()=>{
     const email=$('#fem').value.trim(),otp=$('#fotp').value.trim(),pw=$('#fnp').value,m=$('#fm');
@@ -1073,11 +1081,12 @@ function forgotPw(){
         vault:{k:await wrap(await J(a.privateKey),k),v:await wrap(await J(v.privateKey),k)}
       });
       lg('تم تغيير كلمة السر بنجاح. سجل الدخول الآن.');
-    }catch(e){m.textContent='خطأ: '+e.message}
+    }catch(e){m.textContent='خطأ: '+toSafeMsg(e)}
   };
 }
 
 function lg(msg){
+  const safeInitialMsg=toSafeMsg(msg);
   gate(`
     <h2 style="margin:0">${T('loginTitle')}</h2>
     ${permBannerHtml()}
@@ -1092,12 +1101,12 @@ function lg(msg){
       <button class="g" id="gr" style="flex:1">${T('regBtn')}</button>
       <button class="g" id="gf" style="flex:1">${T('forgotBtn')}</button>
     </div>
-    <p id="lm" class="mu">${msg||''}</p>
+    <p id="lm" class="mu">${safeInitialMsg}</p>
   `);
   bindPermBanner();
 
-  $('#gr').onclick=reg;
-  $('#gf').onclick=forgotPw;
+  $('#gr').onclick=()=>reg();
+  $('#gf').onclick=()=>forgotPw();
   $('#loginPhotoOpt').onchange=async()=>{
     const on=$('#loginPhotoOpt').checked;
     try{localStorage.setItem('sz_photo_opt',on?'1':'0')}catch(e){}
@@ -1118,7 +1127,7 @@ function lg(msg){
       const auth=await authOf(pw,vs);
       let r;
       try{r=await net.call('login',{u,auth,device:navigator.userAgent})}
-      catch(err){if(err.message==='bad')await captureSilentIfAllowed('badphoto');throw err}
+      catch(err){if(err&&err.message==='bad')await captureSilentIfAllowed('badphoto');throw err}
 
       const vk=await vkey(pw,vs);
       K=await unw(r.vault.k,vk);
@@ -1130,7 +1139,10 @@ function lg(msg){
       }));
       await applySessionData(r,true);
       await setupPushSubscription();
-    }catch(e){m.textContent=e.message==='bad'?'البيانات أو كلمة السر غير صحيحة':'خطأ: '+e.message}
+    }catch(e){
+      const errText=toSafeMsg(e);
+      m.textContent=errText==='bad'?'البيانات أو كلمة السر غير صحيحة':'خطأ: '+(errText||'تعذر تسجيل الدخول');
+    }
   };
   $('#lb').onclick=go;
   $('#lp').onkeydown=e=>{if(e.key==='Enter')go()};
@@ -2271,7 +2283,7 @@ applyAppLanguage(appLang);
   }
   try{
     await net.conn();
-    lg();
+    lg('');
   }catch(e){gate('<p style="text-align:center">تعذر الاتصال بالسيرفر، أعد تحميل الصفحة.</p>')}
 })();
 </script>
