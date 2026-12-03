@@ -1,147 +1,2279 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SAFE ZONE</title><meta name="theme-color" content="#0b9a70"><meta name="description" content="مراسلة خاصة وآمنة"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAFE ZONE</title>
+<meta name="theme-color" content="#0b9a70">
+<meta name="description" content="مراسلة خاصة وآمنة">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <style>
-:root{--b:#f3f6f8;--p:#fff;--t:#14202b;--m:#5d6d7c;--a:#0b9a70;--l:#d6dde4;--r:#d63b3b;--me:#d8f4e9;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--b:#0b1218;--p:#131d27;--t:#e6edf3;--m:#8aa0b2;--a:#2ad19a;--l:#243341;--me:#0f3a2e}}
-:root[data-theme=dark]{--b:#0b1218;--p:#131d27;--t:#e6edf3;--m:#8aa0b2;--a:#2ad19a;--l:#243341;--me:#0f3a2e}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--b);color:var(--t);font:15px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}
-button,input,select{font:inherit;color:inherit}button{background:var(--a);color:#04140e;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}button.g{background:var(--p);color:var(--t);border:1px solid var(--l)}
-input,select{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:9px 12px;width:100%}
-dialog{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:14px}
-#gate{max-width:380px;margin:7vh auto;padding:20px;display:grid;gap:10px}
-#app{display:none;height:100%;grid-template-columns:270px 1fr}
+:root{
+  --b:#0b1218;--p:#131d27;--t:#e6edf3;--m:#8aa0b2;--a:#2ad19a;--l:#243341;--me:#0f3a2e;--r:#d63b3b;
+  --gold:#d4af37;--plat:#e5e4e2;--diamond:#b9f2ff;
+  box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--b);color:var(--t);font:15px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif;transition:background .3s,color .3s}
+
+body.platinum{
+  --b:#030305;
+  --p:#0a0a0e;
+  --t:#f8f5ec;
+  --m:#b5a682;
+  --a:linear-gradient(135deg,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c);
+  --l:#382e18;
+  --me:#17140d;
+}
+body.platinum aside, body.platinum main{border-color:#4a3b1c}
+body.platinum .c.active{background:linear-gradient(90deg,rgba(212,175,55,.15),transparent);border-inline-start:3px solid var(--gold)}
+body.platinum button:not(.g):not(.danger){background:var(--a);color:#140f02;font-weight:700;box-shadow:0 0 12px rgba(212,175,55,.35)}
+body.platinum .m.me{border:1px solid rgba(212,175,55,.45);box-shadow:0 2px 10px rgba(212,175,55,.1)}
+.plat-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;background:linear-gradient(135deg,#111,#222);border:1px solid var(--gold);color:var(--diamond);box-shadow:0 0 8px rgba(185,242,255,.3)}
+.dot-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ad19a;box-shadow:0 0 6px #2ad19a;margin-inline-start:6px}
+.dot-off{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5c6f7e;margin-inline-start:6px}
+
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--a);color:#04140e;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;transition:opacity .2s}
+button:hover{opacity:.9}
+button.g{background:var(--p);color:var(--t);border:1px solid var(--l);font-weight:400}
+button.danger{background:var(--r);color:#fff}
+input,select,textarea{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:9px 12px;width:100%}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:16px;padding:18px;max-width:94vw;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+body.platinum dialog{border:1px solid var(--gold);box-shadow:0 0 30px rgba(212,175,55,.25)}
+
+#gate{max-width:420px;margin:4vh auto;padding:22px;display:grid;gap:10px;background:var(--p);border:1px solid var(--l);border-radius:16px}
+#app{display:none;height:100%;grid-template-columns:290px 1fr}
 aside{border-inline-end:1px solid var(--l);background:var(--p);display:flex;flex-direction:column;min-height:0}
 main{display:flex;flex-direction:column;min-height:0;min-width:0}
-.list{overflow:auto;flex:1}.c{padding:12px 14px;border-bottom:1px solid var(--l);cursor:pointer}.row{display:flex;gap:6px;align-items:center;padding:8px}
+.list{overflow:auto;flex:1}
+.c{padding:12px 14px;border-bottom:1px solid var(--l);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c:hover{background:rgba(255,255,255,.03)}
+.row{display:flex;gap:6px;align-items:center;padding:8px;flex-wrap:wrap}
 .f{flex:1;min-width:0;width:auto}
-#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-.m{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--p);border:1px solid var(--l);align-self:flex-start;word-break:break-word;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.m.me{align-self:flex-end;background:var(--me)}.m small{display:block;color:var(--m);font-size:11px}.sc{letter-spacing:2px;color:var(--m)}
+
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:10px 14px;border-radius:14px;background:var(--p);border:1px solid var(--l);align-self:flex-start;word-break:break-word;position:relative}
+.m.me{align-self:flex-end;background:var(--me)}
+.m.ai-in-chat{border-inline-start:3px solid var(--a);background:rgba(42,209,154,.06)}
+.m small{display:block;color:var(--m);font-size:11px;margin-top:4px}
+.m-acts{display:flex;gap:6px;margin-top:6px;font-size:11px}
+.m-acts span{cursor:pointer;color:var(--m);padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.04)}
+.m-acts span:hover{color:var(--t);background:rgba(255,255,255,.1)}
+.m img, .m video{max-width:100%;max-height:280px;border-radius:10px;margin-top:4px;display:block}
+.file-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--l);font-size:13px;margin-top:4px}
+.sticker-big{font-size:44px;line-height:1.15;display:inline-block}
+.sc{letter-spacing:2px;color:var(--m)}
 .w{display:flex;gap:2px;align-items:center;height:30px}.w i{width:3px;background:var(--m);border-radius:2px}
-#call{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:9}#vs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px;padding:4px}#vs video{width:100%;height:100%;object-fit:cover;background:#111;border-radius:8px}
-#ts{display:none;position:fixed;inset-inline:12px;bottom:12px;z-index:40;gap:10px;align-items:center;justify-content:space-between;background:var(--p);border:1px solid var(--l);padding:10px 14px;border-radius:12px}
-.mu{color:var(--m)}
-#pw{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);align-items:center;justify-content:center}
-@media(max-width:700px){
- #app{grid-template-columns:1fr;height:100dvh;min-height:100%;overflow:hidden}
- #app.chat aside,#app:not(.chat) main{display:none}
- #gate{width:min(calc(100% - 24px),420px);margin:max(18px,6vh) auto;padding:18px}
- .row{gap:5px;padding:7px}#msgs{padding:10px}.m{max-width:88%}
- input,select,button{min-height:42px}
- #call{padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
- #vs{width:100%;height:calc(100dvh - 90px)}#vs video{max-width:100%;max-height:100%;object-fit:contain}
- dialog{max-width:calc(100vw - 24px)}
+.patch-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.patch-actions button{padding:6px 10px;font-size:12px}
+
+#stickerBar{display:none;gap:8px;padding:8px 12px;border-top:1px solid var(--l);background:rgba(0,0,0,.2);overflow-x:auto}
+#stickerBar span{font-size:26px;cursor:pointer;padding:2px 4px;border-radius:8px}
+#stickerBar span:hover{background:rgba(255,255,255,.08)}
+
+#call{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:25}
+#vs{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;padding:10px}
+#vs video{width:100%;height:100%;object-fit:cover;background:#111;border-radius:12px;border:1px solid #333}
+
+#ts{display:none;position:fixed;inset-inline:12px;bottom:14px;z-index:50;gap:10px;align-items:center;justify-content:space-between;background:var(--p);border:1px solid var(--a);padding:12px 16px;border-radius:14px;box-shadow:0 6px 25px rgba(0,0,0,.6)}
+.mu{color:var(--m);font-size:13px}
+#pw{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);align-items:center;justify-content:center}
+
+.user-card{border:1px solid var(--l);border-radius:12px;padding:10px;margin-bottom:8px;background:rgba(255,255,255,.02);font-size:13px;display:grid;gap:4px}
+.footer-credits{border-top:1px solid var(--l);padding-top:10px;display:grid;gap:6px;font-size:12px;color:var(--m)}
+.footer-credits .owner-line{color:var(--t);font-weight:700}
+.footer-credits .ip-line{color:var(--gold);font-weight:600}
+
+@media(max-width:720px){
+  #app{grid-template-columns:1fr;height:100dvh;min-height:100%;overflow:hidden}
+  #app.chat aside,#app:not(.chat) main{display:none}
+  #gate{width:calc(100% - 24px);margin:3vh auto;padding:16px}
+  .m{max-width:88%}
+  input,select,button{min-height:42px}
 }
-@media(max-width:380px){.row{gap:4px}#mi{font-size:14px}#sd{padding:8px 10px}}
-</style></head><body>
-<div id="gate"><p class="mu">⏳ جاري الاتصال…</p></div>
+</style>
+</head>
+<body>
+
+<div id="gate"><p class="mu" style="text-align:center">⏳ ...</p></div>
+
 <div id="app">
-<aside><div class="c" style="display:flex;justify-content:space-between;align-items:center"><b>🛡️ SAFE ZONE</b><button class="g" id="gs">⚙️</button></div>
-<div class="row"><input id="ai" class="f" placeholder="أضف صديق بالـ ID"><button id="ab">＋</button></div><div class="list" id="cl"></div></aside>
-<main><div class="row" style="border-bottom:1px solid var(--l)"><button class="g" id="bk">→</button><b id="hn" style="flex:1"></b><button class="g" id="ca">📞</button><button class="g" id="cv">🎥</button></div>
-<div id="msgs"></div>
-<div class="row" style="border-top:1px solid var(--l)"><button class="g" id="lk" title="رسالة مشفرة">🔓</button><input id="mi" class="f" placeholder="اكتب رسالة…"><button class="g" id="mc">🎤</button><button id="sd">إرسال</button></div></main>
+  <aside>
+    <div class="c" style="cursor:default">
+      <div style="display:flex;align-items:center;gap:6px">
+        <b>🛡️ SAFE ZONE</b>
+        <span id="pBadge" class="plat-badge" style="display:none">💎 PLATINUM</span>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="g" id="btnNewGrp" style="padding:6px 10px">👥</button>
+        <button class="g" id="btnAdmin" style="display:none;padding:6px 10px">👑</button>
+        <button class="g" id="gs" style="padding:6px 10px">⚙️</button>
+      </div>
+    </div>
+    <div class="row">
+      <input id="ai" class="f">
+      <button id="ab">＋</button>
+    </div>
+    <div class="list" id="cl"></div>
+  </aside>
+
+  <main>
+    <div class="row" style="border-bottom:1px solid var(--l)">
+      <button class="g" id="bk">→</button>
+      <div style="flex:1;min-width:0">
+        <b id="hn" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></b>
+        <small id="hs" class="mu"></small>
+      </div>
+      <button class="g" id="btnSummonAi">🤖+</button>
+      <button class="g" id="aiCfgBtn" style="display:none">🎭</button>
+      <button class="g" id="ca">📞</button>
+      <button class="g" id="cv">🎥</button>
+    </div>
+
+    <div id="msgs"></div>
+
+    <div id="stickerBar">
+      <span>😂</span><span>❤️</span><span>🔥</span><span>👏</span><span>😢</span><span>😡</span>
+      <span>😍</span><span>🤔</span><span>🙌</span><span>💎</span><span>🛡️</span><span>🌹</span>
+    </div>
+
+    <div class="row" style="border-top:1px solid var(--l)">
+      <button class="g" id="lk">🔓</button>
+      <button class="g" id="btnSecretAi">🕵️🤖</button>
+      <button class="g" id="btnHideAiMsgs">🙈🤖</button>
+      <button class="g" id="btnStickerToggle">😊</button>
+      <label class="g" style="padding:8px 11px;border:1px solid var(--l);border-radius:10px;cursor:pointer">
+        📎<input type="file" id="fl" style="display:none">
+      </label>
+      <textarea id="mi" class="f" rows="1" style="resize:none;max-height:110px"></textarea>
+      <button class="g" id="mc">🎤</button>
+      <button id="sd"></button>
+    </div>
+  </main>
 </div>
-<div id="call"><div id="vs"></div><div class="row" style="justify-content:center"><button class="g" id="tm">🎙️</button><button class="g" id="tc">📷</button><button id="hu" style="background:var(--r);color:#fff">إنهاء</button></div></div>
+
+<div id="call">
+  <div id="vs"></div>
+  <div class="row" style="justify-content:center;padding:14px;gap:14px">
+    <button class="g" id="tm">🎙️</button>
+    <button class="g" id="tc">📷</button>
+    <button class="danger" id="hu"></button>
+  </div>
+</div>
+
 <div id="ts"></div>
-<div id="pw"><div style="background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:14px;padding:16px;display:grid;gap:10px;min-width:min(86vw,320px)"><b id="pm"></b><div class="row" style="padding:0"><input id="pp" class="f" type="password" placeholder="كلمة السر" autocomplete="off"><button class="g eye" type="button">👁</button></div><div class="row" style="padding:0"><button id="po">تأكيد</button><button class="g" id="pc">إلغاء</button></div></div></div>
-<dialog id="st"><div style="display:grid;gap:10px;min-width:min(86vw,340px)"><b>الإعدادات</b>
-<label>مدة عرض الرسائل المشفرة بعد كلمة السر<select id="sm"><option value="c">لحد ما أخرج من المحادثة</option><option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="m">يدوي (لحد ما أقفلها)</option></select></label>
-<button class="g" id="rl">قفل كل الرسائل دلوقتي</button><label style="display:flex;gap:8px;align-items:flex-start"><input id="photoOpt" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> <span>ميزة اختيارية: طلب إذن الكاميرا والتقاط صورة عند محاولة دخول بكلمة سر خاطئة</span></label><small class="mu">افتراضيًا متوقفة. عند تفعيلها سيظهر تأكيد قبل تشغيل الكاميرا، ثم يطلب Chrome إذن الكاميرا. إذا وافقت، تُرسل الصورة إلى السيرفر وتُحفظ في بيانات الحساب.</small><div id="sl" class="mu"></div>
-<div id="ow" style="display:none;gap:8px"><button id="ic">إنشاء كود دعوة جديد</button><b id="ico"></b></div><button class="g" id="sx">إغلاق</button></div></dialog>
+
+<div id="pw">
+  <div style="background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:14px;padding:18px;display:grid;gap:10px;min-width:min(88vw,340px)">
+    <b id="pm"></b>
+    <div class="row" style="padding:0">
+      <input id="pp" class="f" type="password" autocomplete="off">
+      <button class="g eye" type="button">👁</button>
+    </div>
+    <div class="row" style="padding:0">
+      <button id="po" style="flex:1"></button>
+      <button class="g" id="pc" style="flex:1"></button>
+    </div>
+  </div>
+</div>
+
+<dialog id="grpDlg">
+  <div style="display:grid;gap:10px;min-width:min(88vw,360px)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="grpDlgTitle"></b>
+      <button class="g" id="grpClose" style="padding:4px 10px">✕</button>
+    </div>
+    <input id="grpTitle">
+    <textarea id="grpMembers" rows="3"></textarea>
+    <button id="btnCreateGrp"></button>
+  </div>
+</dialog>
+
+<dialog id="st">
+  <div style="display:grid;gap:12px;min-width:min(88vw,360px)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="stTitle"></b>
+      <button class="g" id="sx" style="padding:4px 10px">✕</button>
+    </div>
+
+    <div style="padding:10px;border:1px solid var(--l);border-radius:12px;display:grid;gap:8px">
+      <b id="lblLangTitle"></b>
+      <select id="appLangSelect">
+        <option value="ar">العربية (ar)</option>
+        <option value="en">English (en)</option>
+        <option value="ru">Русский (ru)</option>
+        <option value="ko">한국어 (ko)</option>
+        <option value="es">Español (es)</option>
+        <option value="de">Deutsch (de)</option>
+        <option value="pt">Português (pt)</option>
+        <option value="zh">中文 (zh)</option>
+        <option value="hi">हिन्दी (hi)</option>
+        <option value="fr">Français (fr)</option>
+        <option value="tr">Türkçe (tr)</option>
+        <option value="it">Italiano (it)</option>
+      </select>
+    </div>
+
+    <div style="padding:10px;border:1px solid var(--l);border-radius:12px;display:grid;gap:8px">
+      <b id="lblOwnerTitle"></b>
+      <small class="mu" id="lblOwnerDesc"></small>
+      <div id="ownerPromoteBox" style="display:grid;gap:6px">
+        <input id="owCodeInp" type="password">
+        <button id="btnActivateOwner"></button>
+      </div>
+      <div id="ownerToggleBox" style="display:none;gap:8px">
+        <button id="btnTogglePlat"></button>
+      </div>
+    </div>
+
+    <label><span id="lblLockDur"></span>
+      <select id="sm">
+        <option value="c" id="optDurC"></option>
+        <option value="5" id="optDur5"></option>
+        <option value="15" id="optDur15"></option>
+        <option value="30" id="optDur30"></option>
+        <option value="m" id="optDurM"></option>
+      </select>
+    </label>
+    <button class="g" id="rl"></button>
+
+    <div style="padding:10px;border:1px solid var(--l);border-radius:12px;display:grid;gap:6px">
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
+        <input id="photoOpt" type="checkbox" style="width:auto;min-height:0">
+        <span id="lblPhotoOpt"></span>
+      </label>
+      <small class="mu" id="lblPhotoHint"></small>
+      <div id="sl" class="mu"></div>
+      <div id="secPhotos" style="display:flex;gap:6px;overflow-x:auto;padding-top:4px"></div>
+    </div>
+
+    <div style="padding:10px;border:1px solid var(--l);border-radius:12px;display:grid;gap:8px">
+      <b id="lblComplaintTitle"></b>
+      <input id="cmpContact">
+      <textarea id="cmpText" rows="2"></textarea>
+      <div class="row" style="padding:0">
+        <button class="g" id="btnSendComplaint" style="flex:1"></button>
+        <button class="g" id="btnViewComplaints" style="display:none"></button>
+      </div>
+      <small id="cmpStatus" class="mu"></small>
+    </div>
+
+    <button class="g" id="btnNotif"></button>
+    <button class="danger" id="btnLogout"></button>
+
+    <div class="footer-credits" id="stFooterCredits"></div>
+  </div>
+</dialog>
+
+<dialog id="aiDlg">
+  <div style="display:grid;gap:12px;min-width:min(88vw,360px)">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="aiDlgTitle"></b>
+      <button class="g" id="aiDlgClose" style="padding:4px 10px">✕</button>
+    </div>
+    <small class="mu" id="aiDlgDesc"></small>
+    <label><span id="lblChooseName"></span>
+      <select id="aiSelect"></select>
+    </label>
+    <div style="border-top:1px solid var(--l);padding-top:10px;display:grid;gap:8px">
+      <b id="lblCustomName"></b>
+      <input id="customAiName">
+      <select id="customAiGender">
+        <option value="female" id="optGenderF"></option>
+        <option value="male" id="optGenderM"></option>
+      </select>
+      <button class="g" id="btnAddCustomAi"></button>
+    </div>
+    <button id="btnSaveAiCfg"></button>
+  </div>
+</dialog>
+
+<dialog id="adminDlg">
+  <div style="display:grid;gap:10px;min-width:min(90vw,460px);max-height:82vh">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="adminDlgTitle"></b>
+      <button class="g" id="adminClose" style="padding:4px 10px">✕</button>
+    </div>
+    <div id="adminList" style="overflow-y:auto;max-height:65vh"></div>
+  </div>
+</dialog>
+
 <script>
-const $=s=>document.querySelector(s),E=new TextEncoder,D=new TextDecoder,S=crypto.subtle,CV={name:'ECDH',namedCurve:'P-256'},AG='AES-GCM',KD={name:AG,length:256};
-let uid,own,mine,vault,vs,ct={},ops={},sec={},names={},K,V,exp=0,mode='c',peer,cid,list=[],rec,rt,mt,lock=0,lm,crn,pcs={},q={},dt=0,ICE=[{urls:'stun:stun.l.google.com:19302'}];const hid=new Set,seen=new Set,vids={};
+const $=s=>document.querySelector(s),E=new TextEncoder,D=new TextDecoder,S=crypto.subtle,
+      CV={name:'ECDH',namedCurve:'P-256'},AG='AES-GCM',KD={name:AG,length:256};
+
+const I18N={
+  ar:{
+    dir:'rtl',send:'إرسال',msgPh:'اكتب رسالة...',addFriendPh:'أضف صديق بالـ ID أو الهاتف',
+    online:'متصل الآن',offline:'غير متصل · اتصال مشفر بالكامل',typing:'يكتب الآن...',
+    settings:'الإعدادات والحساب',langTitle:'🌐 لغة التطبيق (12 لغة)',
+    ownerTitle:'💎 ترقية المالك (الحساب البلاتيني الفاخر)',
+    ownerDesc:'يحوّل واجهتك لتصميم أسود وذهب وألماس، ويُخفي اسمك تماماً عن الآخرين، ويفتح لوحة التحكم ونسخة المالك المطورة للذكاء الاصطناعي.',
+    ownerCodePh:'أدخل كود المالك لتفعيل الصلاحية',activateOwner:'تفعيل الحساب البلاتيني 💎',
+    togglePlat:'تبديل الوضع البلاتيني وإخفاء الاسم',
+    lockDur:'مدة بقاء الرسائل المشفرة مفتوحة:',
+    durC:'حتى الخروج من المحادثة',dur5:'٥ دقائق',dur15:'١٥ دقيقة',dur30:'٣٠ دقيقة',durM:'يدوي (حتى أقفلها بنفسي)',
+    lockNow:'🔒 قفل جميع الرسائل المشفرة الآن',
+    photoOpt:'التقاط صورة تلقائي عند إدخال كلمة سر خاطئة',
+    photoHint:'بعد منح إذن الكاميرا مرة واحدة، يتم الالتقاط تلقائياً لحماية حسابك.',
+    badCount:'محاولات الدخول الخاطئة المسجلة: ',
+    complaintTitle:'📩 حساب الشكاوى والتواصل مع الإدارة',
+    complaintContactPh:'حسابك أو وسيلة تواصل للرد عليك (اختياري)',
+    complaintTextPh:'اكتب شكواك أو المشكلة التي واجهتك...',
+    sendComplaint:'إرسال الشكوى',viewComplaints:'عرض الشكاوى',
+    complaintSent:'✅ تم إرسال شكواك بنجاح، وسيتم مراجعتها.',
+    notifBtn:'🔔 تفعيل إشعارات المكالمات والرسائل',
+    logoutBtn:'تسجيل الخروج',
+    ownerWelcome:'المالك والمؤسس ريان عبدالفتاح يرحب بكم ويتمنى لكم تجربة ممتعة.',
+    ipNotice:'الملكية الفكرية ملك خاص بريان عبدالفتاح فقط ولا يجوز التقليد.',
+    newGrp:'إنشاء محادثة جماعية',grpNamePh:'اسم المجموعة...',grpMembersPh:'أدخل ID أو رقم هاتف الأعضاء (مفصولين بفاصلة أو سطر جديد)',createGrpBtn:'إنشاء المجموعة',
+    aiCfgTitle:'🎭 تخصيص المساعد الذكي',aiCfgDesc:'الأسماء النسائية تتسم بالعاطفة واللطف، والذكورية تتسم بالحزم والصراحة.',
+    chooseName:'اختر الاسم من القائمة:',customName:'أو أضف اسماً جديداً من اختيارك:',customNamePh:'اكتب الاسم الجديد...',
+    genderF:'أنثى (أسلوب دافئ وعاطفي)',genderM:'ذكر (أسلوب حازم وصريح)',addCustom:'＋ إضافة واختيار الاسم',saveCfg:'حفظ التغييرات',
+    adminTitle:'👑 لوحة تحكم المالك (الأجهزة والأعضاء)',
+    hangup:'إنهاء المكالمة',confirm:'تأكيد',cancel:'إلغاء',pwPh:'كلمة السر',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'دخول',regBtn:'حساب جديد',forgotBtn:'نسيت كلمة السر؟'
+  },
+  en:{
+    dir:'ltr',send:'Send',msgPh:'Write a message...',addFriendPh:'Add friend by ID or phone',
+    online:'Online now',offline:'Offline · End-to-end encrypted',typing:'is typing...',
+    settings:'Settings & Account',langTitle:'🌐 App Language (12 Languages)',
+    ownerTitle:'💎 Owner Upgrade (Platinum Account)',
+    ownerDesc:'Switches UI to black, gold & diamond, hides your name, and unlocks Owner Control & Dev AI.',
+    ownerCodePh:'Enter Owner Code',activateOwner:'Activate Platinum 💎',
+    togglePlat:'Toggle Platinum & Hide Name',
+    lockDur:'Keep unlocked encrypted messages for:',
+    durC:'Until leaving chat',dur5:'5 minutes',dur15:'15 minutes',dur30:'30 minutes',durM:'Manual lock',
+    lockNow:'🔒 Lock all encrypted messages now',
+    photoOpt:'Auto-capture photo on wrong password',
+    photoHint:'Once camera permission is granted, captures automatically for protection.',
+    badCount:'Recorded wrong password attempts: ',
+    complaintTitle:'📩 Complaints & Support Account',
+    complaintContactPh:'Your contact / handle for reply (optional)',
+    complaintTextPh:'Describe your complaint or issue...',
+    sendComplaint:'Send Complaint',viewComplaints:'View Complaints',
+    complaintSent:'✅ Your complaint has been submitted.',
+    notifBtn:'🔔 Enable Call & Message Notifications',
+    logoutBtn:'Log Out',
+    ownerWelcome:'Owner & Founder Rayan Abdelfattah welcomes you and wishes you an enjoyable experience.',
+    ipNotice:'Intellectual property is exclusively owned by Rayan Abdelfattah; copying/imitation is prohibited.',
+    newGrp:'Create Group Chat',grpNamePh:'Group name...',grpMembersPh:'Enter member IDs or phones (comma or new line)',createGrpBtn:'Create Group',
+    aiCfgTitle:'🎭 AI Assistant Persona',aiCfgDesc:'Female names lean warm & empathetic; male names lean firm & direct.',
+    chooseName:'Choose from list:',customName:'Or add a custom name:',customNamePh:'Enter custom name...',
+    genderF:'Female (Warm & empathetic)',genderM:'Male (Firm & direct)',addCustom:'＋ Add & Select Name',saveCfg:'Save Changes',
+    adminTitle:'👑 Owner Control Panel',
+    hangup:'End Call',confirm:'Confirm',cancel:'Cancel',pwPh:'Password',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Login',regBtn:'New Account',forgotBtn:'Forgot password?'
+  },
+  ru:{
+    dir:'ltr',send:'Отправить',msgPh:'Напишите сообщение...',addFriendPh:'Добавить друга по ID или телефону',
+    online:'В сети',offline:'Не в сети · Сквозное шифрование',typing:'печатает...',
+    settings:'Настройки и аккаунт',langTitle:'🌐 Язык приложения (12 языков)',
+    ownerTitle:'💎 Статус владельца (Platinum)',
+    ownerDesc:'Черно-золотой стиль, скрытие имени, панель владельца и режим разработки ИИ.',
+    ownerCodePh:'Введите код владельца',activateOwner:'Активировать Platinum 💎',
+    togglePlat:'Переключить Platinum и скрытие имени',
+    lockDur:'Держать открытые сообщения:',
+    durC:'До выхода из чата',dur5:'5 минут',dur15:'15 минут',dur30:'30 минут',durM:'Вручную',
+    lockNow:'🔒 Закрыть все зашифрованные сообщения',
+    photoOpt:'Автофото при неверном пароле',
+    photoHint:'После разрешения камеры срабатывает автоматически.',
+    badCount:'Попыток с неверным паролем: ',
+    complaintTitle:'📩 Жалобы и связь с поддержкой',
+    complaintContactPh:'Контакт для ответа (необязательно)',
+    complaintTextPh:'Опишите жалобу или проблему...',
+    sendComplaint:'Отправить жалобу',viewComplaints:'Жалобы',
+    complaintSent:'✅ Жалоба отправлена.',
+    notifBtn:'🔔 Включить уведомления звонков и сообщений',
+    logoutBtn:'Выйти',
+    ownerWelcome:'Владелец и основатель Райан Абдельфаттах приветствует вас и желает приятного пользования.',
+    ipNotice:'Интеллектуальная собственность принадлежит исключительно Райану Абдельфаттаху; копирование запрещено.',
+    newGrp:'Создать группу',grpNamePh:'Название группы...',grpMembersPh:'ID или телефоны участников',createGrpBtn:'Создать группу',
+    aiCfgTitle:'🎭 Настройка ИИ-помощника',aiCfgDesc:'Женские имена — теплота и чуткость, мужские — прямота и твердость.',
+    chooseName:'Выберите имя:',customName:'Или добавьте своё имя:',customNamePh:'Введите имя...',
+    genderF:'Женский',genderM:'Мужской',addCustom:'＋ Добавить и выбрать',saveCfg:'Сохранить',
+    adminTitle:'👑 Панель владельца',hangup:'Завершить',confirm:'ОК',cancel:'Отмена',pwPh:'Пароль',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Войти',regBtn:'Регистрация',forgotBtn:'Забыли пароль?'
+  },
+  ko:{
+    dir:'ltr',send:'전송',msgPh:'메시지를 입력하세요...',addFriendPh:'ID 또는 전화번호로 친구 추가',
+    online:'온라인',offline:'오프라인 · 종단간 암호화',typing:'입력 중...',
+    settings:'설정 및 계정',langTitle:'🌐 앱 언어 (12개 언어)',
+    ownerTitle:'💎 소유자 업그레이드 (Platinum)',
+    ownerDesc:'블랙·골드 테마, 이름 숨기기, 관리자 패널 및 개발자 AI를 제공합니다.',
+    ownerCodePh:'소유자 코드 입력',activateOwner:'Platinum 활성화 💎',
+    togglePlat:'Platinum 및 이름 숨기기 전환',
+    lockDur:'암호화 메시지 잠금 해제 유지:',
+    durC:'채팅방 나가기 전까지',dur5:'5분',dur15:'15분',dur30:'30분',durM:'수동 잠금',
+    lockNow:'🔒 모든 암호화 메시지 지금 잠그기',
+    photoOpt:'비밀번호 오류 시 자동 촬영',
+    photoHint:'카메라 권한 허용 후 자동으로 촬영됩니다.',
+    badCount:'잘못된 비밀번호 시도 횟수: ',
+    complaintTitle:'📩 불만 접수 및 문의 계정',
+    complaintContactPh:'답변받을 연락처 (선택)',
+    complaintTextPh:'불만이나 오류 내용을 입력하세요...',
+    sendComplaint:'불만 접수',viewComplaints:'접수 내역',
+    complaintSent:'✅ 불만이 접수되었습니다.',
+    notifBtn:'🔔 통화 및 메시지 알림 활성화',
+    logoutBtn:'로그아웃',
+    ownerWelcome:'소유자이자 설립자인 라얀 압델파타가 환영하며 즐거운 경험을 기원합니다.',
+    ipNotice:'지적재산권은 전적으로 라얀 압델파타에게 있으며 무단 복제 및 모방을 금합니다.',
+    newGrp:'그룹 채팅 만들기',grpNamePh:'그룹 이름...',grpMembersPh:'멤버 ID 또는 전화번호',createGrpBtn:'그룹 생성',
+    aiCfgTitle:'🎭 AI 어시스턴트 설정',aiCfgDesc:'여성 이름은 따뜻하고 섬세하며, 남성 이름은 단호하고 솔직합니다.',
+    chooseName:'목록에서 선택:',customName:'새 이름 추가:',customNamePh:'이름 입력...',
+    genderF:'여성',genderM:'남성',addCustom:'＋ 추가 및 선택',saveCfg:'변경 저장',
+    adminTitle:'👑 소유자 관리 패널',hangup:'통화 종료',confirm:'확인',cancel:'취소',pwPh:'비밀번호',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'로그인',regBtn:'새 계정',forgotBtn:'비밀번호 찾기'
+  },
+  es:{
+    dir:'ltr',send:'Enviar',msgPh:'Escribe un mensaje...',addFriendPh:'Añadir amigo por ID o teléfono',
+    online:'En línea',offline:'Desconectado · Cifrado de extremo a extremo',typing:'escribiendo...',
+    settings:'Ajustes y cuenta',langTitle:'🌐 Idioma de la app (12 idiomas)',
+    ownerTitle:'💎 Mejora de propietario (Platinum)',
+    ownerDesc:'Estilo negro y dorado, ocultar nombre, panel de control y modo dev de IA.',
+    ownerCodePh:'Código de propietario',activateOwner:'Activar Platinum 💎',
+    togglePlat:'Alternar Platinum y ocultar nombre',
+    lockDur:'Mantener mensajes descifrados:',
+    durC:'Hasta salir del chat',dur5:'5 minutos',dur15:'15 minutos',dur30:'30 minutos',durM:'Manual',
+    lockNow:'🔒 Bloquear todos los mensajes cifrados',
+    photoOpt:'Capturar foto con contraseña incorrecta',
+    photoHint:'Tras conceder permiso de cámara, captura automáticamente.',
+    badCount:'Intentos fallidos registrados: ',
+    complaintTitle:'📩 Quejas y contacto de soporte',
+    complaintContactPh:'Contacto para respuesta (opcional)',
+    complaintTextPh:'Escribe tu queja o problema...',
+    sendComplaint:'Enviar queja',viewComplaints:'Ver quejas',
+    complaintSent:'✅ Tu queja fue enviada.',
+    notifBtn:'🔔 Activar notificaciones de llamadas y mensajes',
+    logoutBtn:'Cerrar sesión',
+    ownerWelcome:'El propietario y fundador Rayan Abdelfattah le da la bienvenida y le desea una grata experiencia.',
+    ipNotice:'La propiedad intelectual pertenece exclusivamente a Rayan Abdelfattah; prohibida su imitación.',
+    newGrp:'Crear grupo',grpNamePh:'Nombre del grupo...',grpMembersPh:'IDs o teléfonos de miembros',createGrpBtn:'Crear grupo',
+    aiCfgTitle:'🎭 Ajustes del asistente IA',aiCfgDesc:'Nombres femeninos cálidos y empáticos; masculinos firmes y directos.',
+    chooseName:'Elegir nombre:',customName:'O añadir un nombre:',customNamePh:'Escribe un nombre...',
+    genderF:'Femenino',genderM:'Masculino',addCustom:'＋ Añadir y elegir',saveCfg:'Guardar cambios',
+    adminTitle:'👑 Panel del propietario',hangup:'Colgar',confirm:'Confirmar',cancel:'Cancelar',pwPh:'Contraseña',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Entrar',regBtn:'Crear cuenta',forgotBtn:'¿Olvidaste tu contraseña?'
+  },
+  de:{
+    dir:'ltr',send:'Senden',msgPh:'Nachricht schreiben...',addFriendPh:'Freund per ID oder Telefon hinzufügen',
+    online:'Online',offline:'Offline · Ende-zu-Ende-verschlüsselt',typing:'schreibt...',
+    settings:'Einstellungen & Konto',langTitle:'🌐 App-Sprache (12 Sprachen)',
+    ownerTitle:'💎 Besitzer-Upgrade (Platinum)',
+    ownerDesc:'Schwarz-Gold-Design, Namen verbergen, Admin-Panel und Entwickler-KI.',
+    ownerCodePh:'Besitzer-Code eingeben',activateOwner:'Platinum aktivieren 💎',
+    togglePlat:'Platinum & Namen verbergen umschalten',
+    lockDur:'Entschlüsselte Nachrichten offen halten:',
+    durC:'Bis zum Verlassen des Chats',dur5:'5 Minuten',dur15:'15 Minuten',dur30:'30 Minuten',durM:'Manuell',
+    lockNow:'🔒 Alle verschlüsselten Nachrichten sperren',
+    photoOpt:'Autofoto bei falschem Passwort',
+    photoHint:'Nach Kamerafreigabe automatische Aufnahme.',
+    badCount:'Fehlversuche gespeichert: ',
+    complaintTitle:'📩 Beschwerden & Support-Kontakt',
+    complaintContactPh:'Kontakt für Rückmeldung (optional)',
+    complaintTextPh:'Beschreibe dein Anliegen oder Problem...',
+    sendComplaint:'Beschwerde senden',viewComplaints:'Beschwerden',
+    complaintSent:'✅ Beschwerde wurde gesendet.',
+    notifBtn:'🔔 Benachrichtigungen für Anrufe & Nachrichten aktivieren',
+    logoutBtn:'Abmelden',
+    ownerWelcome:'Eigentümer und Gründer Rayan Abdelfattah heißt Sie willkommen und wünscht viel Freude.',
+    ipNotice:'Das geistige Eigentum gehört ausschließlich Rayan Abdelfattah; Nachahmung ist untersagt.',
+    newGrp:'Gruppe erstellen',grpNamePh:'Gruppenname...',grpMembersPh:'IDs oder Telefonnummern',createGrpBtn:'Gruppe erstellen',
+    aiCfgTitle:'🎭 KI-Assistent anpassen',aiCfgDesc:'Weibliche Namen warm & einfühlsam, männliche klar & direkt.',
+    chooseName:'Name wählen:',customName:'Eigenen Namen hinzufügen:',customNamePh:'Name eingeben...',
+    genderF:'Weiblich',genderM:'Männlich',addCustom:'＋ Hinzufügen & wählen',saveCfg:'Speichern',
+    adminTitle:'👑 Besitzer-Kontrollpanel',hangup:'Auflegen',confirm:'Bestätigen',cancel:'Abbrechen',pwPh:'Passwort',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Anmelden',regBtn:'Neues Konto',forgotBtn:'Passwort vergessen?'
+  },
+  pt:{
+    dir:'ltr',send:'Enviar',msgPh:'Escreva uma mensagem...',addFriendPh:'Adicionar amigo por ID ou telefone',
+    online:'Online agora',offline:'Offline · Criptografia ponta a ponta',typing:'digitando...',
+    settings:'Configurações e conta',langTitle:'🌐 Idioma do app (12 idiomas)',
+    ownerTitle:'💎 Upgrade de proprietário (Platinum)',
+    ownerDesc:'Visual preto e dourado, ocultar nome, painel admin e IA de desenvolvimento.',
+    ownerCodePh:'Digite o código do proprietário',activateOwner:'Ativar Platinum 💎',
+    togglePlat:'Alternar Platinum e ocultar nome',
+    lockDur:'Manter mensagens abertas por:',
+    durC:'Até sair da conversa',dur5:'5 minutos',dur15:'15 minutos',dur30:'30 minutos',durM:'Manual',
+    lockNow:'🔒 Bloquear todas as mensagens criptografadas',
+    photoOpt:'Capturar foto com senha incorreta',
+    photoHint:'Após permitir a câmera, captura automaticamente.',
+    badCount:'Tentativas incorretas registradas: ',
+    complaintTitle:'📩 Reclamações e conta de suporte',
+    complaintContactPh:'Contato para resposta (opcional)',
+    complaintTextPh:'Descreva sua reclamação ou problema...',
+    sendComplaint:'Enviar reclamação',viewComplaints:'Ver reclamações',
+    complaintSent:'✅ Reclamação enviada com sucesso.',
+    notifBtn:'🔔 Ativar notificações de chamadas e mensagens',
+    logoutBtn:'Sair',
+    ownerWelcome:'O proprietário e fundador Rayan Abdelfattah dá as boas-vindas e deseja uma ótima experiência.',
+    ipNotice:'A propriedade intelectual pertence exclusivamente a Rayan Abdelfattah; imitação proibida.',
+    newGrp:'Criar grupo',grpNamePh:'Nome do grupo...',grpMembersPh:'IDs ou telefones dos membros',createGrpBtn:'Criar grupo',
+    aiCfgTitle:'🎭 Personalizar assistente IA',aiCfgDesc:'Nomes femininos acolhedores; masculinos diretos e firmes.',
+    chooseName:'Escolha da lista:',customName:'Ou adicione um nome:',customNamePh:'Digite o nome...',
+    genderF:'Feminino',genderM:'Masculino',addCustom:'＋ Adicionar e escolher',saveCfg:'Salvar alterações',
+    adminTitle:'👑 Painel do proprietário',hangup:'Encerrar',confirm:'Confirmar',cancel:'Cancelar',pwPh:'Senha',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Entrar',regBtn:'Criar conta',forgotBtn:'Esqueceu a senha?'
+  },
+  zh:{
+    dir:'ltr',send:'发送',msgPh:'输入消息...',addFriendPh:'通过 ID 或手机号添加好友',
+    online:'在线',offline:'离线 · 端到端加密',typing:'正在输入...',
+    settings:'设置与账户',langTitle:'🌐 应用语言（12种语言）',
+    ownerTitle:'💎 所有者升级（Platinum 账户）',
+    ownerDesc:'黑金钻石主题、隐藏名称、管理面板与开发者 AI。',
+    ownerCodePh:'输入所有者代码',activateOwner:'启用 Platinum 💎',
+    togglePlat:'切换 Platinum 与隐藏名称',
+    lockDur:'保持已解密消息打开：',
+    durC:'直到离开聊天',dur5:'5 分钟',dur15:'15 分钟',dur30:'30 分钟',durM:'手动锁定',
+    lockNow:'🔒 立即锁定所有加密消息',
+    photoOpt:'密码错误时自动拍照',
+    photoHint:'授予摄像头权限后自动抓拍保护。',
+    badCount:'错误密码尝试次数：',
+    complaintTitle:'📩 投诉与联系支持',
+    complaintContactPh:'回复联系方式（可选）',
+    complaintTextPh:'请描述投诉或问题...',
+    sendComplaint:'提交投诉',viewComplaints:'查看投诉',
+    complaintSent:'✅ 投诉已提交。',
+    notifBtn:'🔔 启用通话与消息通知',
+    logoutBtn:'退出登录',
+    ownerWelcome:'所有者兼创始人 Rayan Abdelfattah 欢迎您的使用，并祝您拥有愉快的体验。',
+    ipNotice:'知识产权归 Rayan Abdelfattah 独家所有，严禁抄袭与模仿。',
+    newGrp:'创建群聊',grpNamePh:'群聊名称...',grpMembersPh:'输入成员 ID 或手机号',createGrpBtn:'创建群聊',
+    aiCfgTitle:'🎭 自定义 AI 助手',aiCfgDesc:'女性名字温柔细腻，男性名字果断坦率。',
+    chooseName:'从列表选择：',customName:'或添加新名称：',customNamePh:'输入名称...',
+    genderF:'女性',genderM:'男性',addCustom:'＋ 添加并选择',saveCfg:'保存更改',
+    adminTitle:'👑 所有者控制面板',hangup:'挂断',confirm:'确认',cancel:'取消',pwPh:'密码',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'登录',regBtn:'注册新账号',forgotBtn:'忘记密码？'
+  },
+  hi:{
+    dir:'ltr',send:'भेजें',msgPh:'संदेश लिखें...',addFriendPh:'ID या फ़ोन से मित्र जोड़ें',
+    online:'ऑनलाइन',offline:'ऑफ़लाइन · एंड-टू-एंड एन्क्रिप्टेड',typing:'लिख रहा है...',
+    settings:'सेटिंग्स और खाता',langTitle:'🌐 ऐप भाषा (12 भाषाएं)',
+    ownerTitle:'💎 मालिक अपग्रेड (Platinum खाता)',
+    ownerDesc:'ब्लैक-गोल्ड थीम, नाम छिपाना, एडमिन पैनल और डेव AI।',
+    ownerCodePh:'मालिक कोड दर्ज करें',activateOwner:'Platinum सक्रिय करें 💎',
+    togglePlat:'Platinum और नाम छिपाना बदलें',
+    lockDur:'खुले एन्क्रिप्टेड संदेश रखें:',
+    durC:'चैट छोड़ने तक',dur5:'5 मिनट',dur15:'15 मिनट',dur30:'30 मिनट',durM:'मैन्युअल',
+    lockNow:'🔒 सभी एन्क्रिप्टेड संदेश अभी लॉक करें',
+    photoOpt:'गलत पासवर्ड पर स्वचालित फ़ोटो',
+    photoHint:'कैमरा अनुमति के बाद सुरक्षा के लिए स्वतः फ़ोटो लेता है।',
+    badCount:'गलत पासवर्ड प्रयास: ',
+    complaintTitle:'📩 शिकायत और सहायता खाता',
+    complaintContactPh:'उत्तर के लिए संपर्क (वैकल्पिक)',
+    complaintTextPh:'अपनी शिकायत या समस्या लिखें...',
+    sendComplaint:'शिकायत भेजें',viewComplaints:'शिकायतें देखें',
+    complaintSent:'✅ आपकी शिकायत भेज दी गई है।',
+    notifBtn:'🔔 कॉल और संदेश सूचनाएं चालू करें',
+    logoutBtn:'लॉग आउट',
+    ownerWelcome:'मालिक और संस्थापक रयान अब्देलफ़त्ताह आपका स्वागत करते हैं और सुखद अनुभव की कामना करते हैं।',
+    ipNotice:'बौद्धिक संपदा केवल रयान अब्देलफ़त्ताह के पास सुरक्षित है; नकल वर्जित है।',
+    newGrp:'ग्रुप चैट बनाएं',grpNamePh:'ग्रुप का नाम...',grpMembersPh:'सदस्य ID या फ़ोन नंबर',createGrpBtn:'ग्रुप बनाएं',
+    aiCfgTitle:'🎭 AI सहायक अनुकूलन',aiCfgDesc:'महिला नाम स्नेही व संवेदनशील, पुरुष नाम दृढ़ व स्पष्ट।',
+    chooseName:'सूची से चुनें:',customName:'या नया नाम जोड़ें:',customNamePh:'नाम लिखें...',
+    genderF:'महिला',genderM:'पुरुष',addCustom:'＋ जोड़ें और चुनें',saveCfg:'परिवर्तन सहेजें',
+    adminTitle:'👑 मालिक नियंत्रण पैनल',hangup:'कॉल समाप्त करें',confirm:'पुष्टि करें',cancel:'रद्द करें',pwPh:'पासवर्ड',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'लॉगिन',regBtn:'नया खाता',forgotBtn:'पासवर्ड भूल गए?'
+  },
+  fr:{
+    dir:'ltr',send:'Envoyer',msgPh:'Écrire un message...',addFriendPh:'Ajouter un ami par ID ou téléphone',
+    online:'En ligne',offline:'Hors ligne · Chiffrement de bout en bout',typing:'écrit...',
+    settings:'Paramètres et compte',langTitle:'🌐 Langue de l’application (12 langues)',
+    ownerTitle:'💎 Mise à niveau propriétaire (Platinum)',
+    ownerDesc:'Thème noir et or, masquage du nom, panneau admin et IA dev.',
+    ownerCodePh:'Code propriétaire',activateOwner:'Activer Platinum 💎',
+    togglePlat:'Basculer Platinum et masquer le nom',
+    lockDur:'Garder les messages déverrouillés :',
+    durC:'Jusqu’à quitter le chat',dur5:'5 minutes',dur15:'15 minutes',dur30:'30 minutes',durM:'Manuel',
+    lockNow:'🔒 Verrouiller tous les messages chiffrés',
+    photoOpt:'Photo auto si mot de passe incorrect',
+    photoHint:'Capture automatique après autorisation caméra.',
+    badCount:'Tentatives erronées enregistrées : ',
+    complaintTitle:'📩 Réclamations et contact support',
+    complaintContactPh:'Contact de réponse (optionnel)',
+    complaintTextPh:'Décrivez votre réclamation ou problème...',
+    sendComplaint:'Envoyer la réclamation',viewComplaints:'Voir réclamations',
+    complaintSent:'✅ Votre réclamation a été envoyée.',
+    notifBtn:'🔔 Activer notifications appels et messages',
+    logoutBtn:'Déconnexion',
+    ownerWelcome:'Le propriétaire et fondateur Rayan Abdelfattah vous souhaite la bienvenue et une excellente expérience.',
+    ipNotice:'La propriété intellectuelle appartient exclusivement à Rayan Abdelfattah ; toute imitation est interdite.',
+    newGrp:'Créer un groupe',grpNamePh:'Nom du groupe...',grpMembersPh:'IDs ou téléphones des membres',createGrpBtn:'Créer le groupe',
+    aiCfgTitle:'🎭 Personnaliser l’assistant IA',aiCfgDesc:'Prénoms féminins chaleureux ; masculins francs et fermes.',
+    chooseName:'Choisir dans la liste :',customName:'Ou ajouter un prénom :',customNamePh:'Entrez un prénom...',
+    genderF:'Féminin',genderM:'Masculin',addCustom:'＋ Ajouter et choisir',saveCfg:'Enregistrer',
+    adminTitle:'👑 Panneau propriétaire',hangup:'Raccrocher',confirm:'Confirmer',cancel:'Annuler',pwPh:'Mot de passe',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Connexion',regBtn:'Nouveau compte',forgotBtn:'Mot de passe oublié ?'
+  },
+  tr:{
+    dir:'ltr',send:'Gönder',msgPh:'Mesaj yazın...',addFriendPh:'ID veya telefon ile arkadaş ekle',
+    online:'Çevrimiçi',offline:'Çevrimdışı · Uçtan uca şifreli',typing:'yazıyor...',
+    settings:'Ayarlar ve Hesap',langTitle:'🌐 Uygulama Dili (12 Dil)',
+    ownerTitle:'💎 Sahip Yükseltmesi (Platinum)',
+    ownerDesc:'Siyah-altın tema, isim gizleme, yönetim paneli ve geliştirici yapay zeka.',
+    ownerCodePh:'Sahip kodunu girin',activateOwner:'Platinum Etkinleştir 💎',
+    togglePlat:'Platinum ve isim gizlemeyi değiştir',
+    lockDur:'Şifreli mesajları açık tutma süresi:',
+    durC:'Sohbetten çıkana kadar',dur5:'5 dakika',dur15:'15 dakika',dur30:'30 dakika',durM:'Manuel',
+    lockNow:'🔒 Tüm şifreli mesajları şimdi kilitle',
+    photoOpt:'Yanlış şifrede otomatik fotoğraf çek',
+    photoHint:'Kamera izni verildikten sonra otomatik koruma sağlar.',
+    badCount:'Kayıtlı hatalı şifre denemesi: ',
+    complaintTitle:'📩 Şikayet ve İletişim Hesabı',
+    complaintContactPh:'Dönüş için iletişim bilgisi (isteğe bağlı)',
+    complaintTextPh:'Şikayetinizi veya sorunu yazın...',
+    sendComplaint:'Şikayet Gönder',viewComplaints:'Şikayetler',
+    complaintSent:'✅ Şikayetiniz iletildi.',
+    notifBtn:'🔔 Arama ve Mesaj Bildirimlerini Aç',
+    logoutBtn:'Çıkış Yap',
+    ownerWelcome:'Sahibi ve kurucusu Rayan Abdelfattah hoş geldiniz der ve keyifli bir deneyim diler.',
+    ipNotice:'Fikri mülkiyet yalnızca Rayan Abdelfattah’a aittir; taklit edilmesi yasaktır.',
+    newGrp:'Grup Sohbeti Oluştur',grpNamePh:'Grup adı...',grpMembersPh:'Üye ID veya telefonları',createGrpBtn:'Grubu Oluştur',
+    aiCfgTitle:'🎭 Yapay Zeka Asistan Ayarı',aiCfgDesc:'Kadın isimleri sıcak ve anlayışlı, erkek isimleri net ve kararlıdır.',
+    chooseName:'Listeden seçin:',customName:'Veya yeni isim ekleyin:',customNamePh:'İsim yazın...',
+    genderF:'Kadın',genderM:'Erkek',addCustom:'＋ Ekle ve Seç',saveCfg:'Değişiklikleri Kaydet',
+    adminTitle:'👑 Sahip Kontrol Paneli',hangup:'Kapat',confirm:'Onayla',cancel:'İptal',pwPh:'Şifre',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Giriş',regBtn:'Yeni Hesap',forgotBtn:'Şifremi unuttum?'
+  },
+  it:{
+    dir:'ltr',send:'Invia',msgPh:'Scrivi un messaggio...',addFriendPh:'Aggiungi amico con ID o telefono',
+    online:'Online ora',offline:'Offline · Crittografia end-to-end',typing:'sta scrivendo...',
+    settings:'Impostazioni e account',langTitle:'🌐 Lingua app (12 lingue)',
+    ownerTitle:'💎 Upgrade proprietario (Platinum)',
+    ownerDesc:'Tema nero e oro, nascondi nome, pannello admin e IA sviluppatore.',
+    ownerCodePh:'Codice proprietario',activateOwner:'Attiva Platinum 💎',
+    togglePlat:'Attiva/disattiva Platinum e nascondi nome',
+    lockDur:'Mantieni sbloccati i messaggi cifrati:',
+    durC:'Finché non esci dalla chat',dur5:'5 minuti',dur15:'15 minuti',dur30:'30 minuti',durM:'Manuale',
+    lockNow:'🔒 Blocca subito tutti i messaggi cifrati',
+    photoOpt:'Foto automatica con password errata',
+    photoHint:'Dopo il permesso fotocamera, scatta automaticamente.',
+    badCount:'Tentativi errati registrati: ',
+    complaintTitle:'📩 Reclami e contatto supporto',
+    complaintContactPh:'Contatto per risposta (opzionale)',
+    complaintTextPh:'Descrivi il reclamo o problema...',
+    sendComplaint:'Invia reclamo',viewComplaints:'Vedi reclami',
+    complaintSent:'✅ Reclamo inviato con successo.',
+    notifBtn:'🔔 Attiva notifiche chiamate e messaggi',
+    logoutBtn:'Esci',
+    ownerWelcome:'Il proprietario e fondatore Rayan Abdelfattah vi dà il benvenuto e vi augura una piacevole esperienza.',
+    ipNotice:'La proprietà intellettuale appartiene esclusivamente a Rayan Abdelfattah; vietata l’imitazione.',
+    newGrp:'Crea gruppo',grpNamePh:'Nome gruppo...',grpMembersPh:'ID o telefoni membri',createGrpBtn:'Crea gruppo',
+    aiCfgTitle:'🎭 Personalizza assistente IA',aiCfgDesc:'Nomi femminili calorosi; maschili decisi e diretti.',
+    chooseName:'Scegli dalla lista:',customName:'Oppure aggiungi un nome:',customNamePh:'Scrivi un nome...',
+    genderF:'Femminile',genderM:'Maschile',addCustom:'＋ Aggiungi e scegli',saveCfg:'Salva modifiche',
+    adminTitle:'👑 Pannello proprietario',hangup:'Termina',hangupShort:'Termina',confirm:'Conferma',cancel:'Annulla',pwPh:'Password',
+    loginTitle:'🛡️ SAFE ZONE',loginBtn:'Accedi',regBtn:'Nuovo account',forgotBtn:'Password dimenticata?'
+  }
+};
+
+let appLang='ar';
+try{appLang=localStorage.getItem('sz_lang')||'ar'}catch(e){}
+const T=k=>(I18N[appLang]&&I18N[appLang][k])||I18N.ar[k]||k;
+
+function applyAppLanguage(lang){
+  appLang=I18N[lang]?lang:'ar';
+  try{localStorage.setItem('sz_lang',appLang)}catch(e){}
+  document.documentElement.lang=appLang;
+  document.documentElement.dir=T('dir');
+
+  $('#ai').placeholder=T('addFriendPh');
+  $('#mi').placeholder=T('msgPh');
+  $('#sd').textContent=T('send');
+  $('#hu').textContent=T('hangup');
+  $('#pp').placeholder=T('pwPh');
+  $('#po').textContent=T('confirm');
+  $('#pc').textContent=T('cancel');
+
+  $('#stTitle').textContent=T('settings');
+  $('#lblLangTitle').textContent=T('langTitle');
+  $('#appLangSelect').value=appLang;
+  $('#lblOwnerTitle').textContent=T('ownerTitle');
+  $('#lblOwnerDesc').textContent=T('ownerDesc');
+  $('#owCodeInp').placeholder=T('ownerCodePh');
+  $('#btnActivateOwner').textContent=T('activateOwner');
+  $('#btnTogglePlat').textContent=T('togglePlat');
+  $('#lblLockDur').textContent=T('lockDur');
+  $('#optDurC').textContent=T('durC');
+  $('#optDur5').textContent=T('dur5');
+  $('#optDur15').textContent=T('dur15');
+  $('#optDur30').textContent=T('dur30');
+  $('#optDurM').textContent=T('durM');
+  $('#rl').textContent=T('lockNow');
+  $('#lblPhotoOpt').textContent=T('photoOpt');
+  $('#lblPhotoHint').textContent=T('photoHint');
+  $('#lblComplaintTitle').textContent=T('complaintTitle');
+  $('#cmpContact').placeholder=T('complaintContactPh');
+  $('#cmpText').placeholder=T('complaintTextPh');
+  $('#btnSendComplaint').textContent=T('sendComplaint');
+  $('#btnViewComplaints').textContent=T('viewComplaints');
+  $('#btnNotif').textContent=T('notifBtn');
+  $('#btnLogout').textContent=T('logoutBtn');
+
+  $('#stFooterCredits').innerHTML=`
+    <div class="owner-line">${T('ownerWelcome')}</div>
+    <div class="ip-line">${T('ipNotice')}</div>
+  `;
+
+  $('#grpDlgTitle').textContent=T('newGrp');
+  $('#grpTitle').placeholder=T('grpNamePh');
+  $('#grpMembers').placeholder=T('grpMembersPh');
+  $('#btnCreateGrp').textContent=T('createGrpBtn');
+
+  $('#aiDlgTitle').textContent=T('aiCfgTitle');
+  $('#aiDlgDesc').textContent=T('aiCfgDesc');
+  $('#lblChooseName').textContent=T('chooseName');
+  $('#lblCustomName').textContent=T('customName');
+  $('#customAiName').placeholder=T('customNamePh');
+  $('#optGenderF').textContent=T('genderF');
+  $('#optGenderM').textContent=T('genderM');
+  $('#btnAddCustomAi').textContent=T('addCustom');
+  $('#btnSaveAiCfg').textContent=T('saveCfg');
+  $('#adminDlgTitle').textContent=T('adminTitle');
+
+  if(uid){
+    $('#sl').textContent=T('badCount')+(sec.bad||0);
+    renderHeaderSubtitle();
+  }
+}
+
+let uid,own=false,platinum=false,hideName=false,mine,vault,vs,ct={},ops={},sec={},names={},groups=[],
+    K,V,exp=0,mode='c',peer,cid,list=[],rec,rt,mt,lock=0,secretAi=0,hideAiMsgs=0,lm,crn,pcs={},q={},dt=0,
+    ICE=[{urls:'stun:stun.l.google.com:19302'}],ringTimer=null,swReg=null,typingTimer=null,peerTypingText='';
+
+let livePatches={global:[],ownerTest:[],drafts:[]};
+let pendingOwnerCode=null;
+let lastTestedPatchId=null;
+
+let aiState={
+  name:'خديجة',gender:'female',customPersonas:[],memories:[],tasks:[],
+  prefs:{warmth:0,strictness:0,lang:'ar'}
+};
+
+const DEFAULT_PERSONAS=[
+  {name:'عائشة',gender:'female'},{name:'خديجة',gender:'female'},{name:'سعاد',gender:'female'},
+  {name:'إيمان',gender:'female'},{name:'مريم',gender:'female'},{name:'هاجر',gender:'female'},
+  {name:'سارة',gender:'female'},{name:'وجاهة',gender:'female'},{name:'دينا',gender:'female'},
+  {name:'سحر',gender:'female'},{name:'عزة',gender:'female'},{name:'فادية',gender:'female'},
+  {name:'أحمد',gender:'male'},{name:'ريان',gender:'male'},{name:'يحيى',gender:'male'},
+  {name:'إلياس',gender:'male'},{name:'عبدالفتاح',gender:'male'},{name:'زياد',gender:'male'},
+  {name:'سيف',gender:'male'},{name:'محمد',gender:'male'},{name:'عيسى',gender:'male'}
+];
+
+const AI_PEER_ID='__AI_ASSISTANT__';
+const AI_OWNER_DEV_ID='__AI_OWNER_DEV__';
+const hid=new Set,seen=new Set,vids={};
 try{mode=localStorage.getItem('sz_m')||'c'}catch(e){}
-const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),hexb=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
+
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},
+      ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),
+      hexb=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const bits=async(pw,salt)=>S.deriveBits({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},await S.importKey('raw',E.encode(pw),'PBKDF2',0,['deriveBits']),256);
 const s2=(s,t)=>{const u=new Uint8Array(17);u.set(s);u[16]=t;return u};
-const authOf=async(pw,s)=>hexb(await bits(pw,s2(s,0))),vkey=async(pw,s)=>S.importKey('raw',await bits(pw,s2(s,1)),AG,0,['encrypt','decrypt']);
+const authOf=async(pw,s)=>hexb(await bits(pw,s2(s,0))),
+      vkey=async(pw,s)=>S.importKey('raw',await bits(pw,s2(s,1)),AG,0,['encrypt','decrypt']);
 const wrap=async(j,k)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'|'+b64(await S.encrypt({name:AG,iv},k,E.encode(JSON.stringify(j))))};
 const unw=async(w,k)=>{const[i,c]=w.split('|');return S.importKey('jwk',JSON.parse(D.decode(await S.decrypt({name:AG,iv:ub(i)},k,ub(c)))),CV,0,['deriveKey'])};
 const seal=async(pub,y)=>{const e=await S.generateKey(CV,1,['deriveKey']),k=await S.deriveKey({name:'ECDH',public:await S.importKey('jwk',pub,CV,0,[])},e.privateKey,KD,0,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));return JSON.stringify([await S.exportKey('jwk',e.publicKey),b64(iv),b64(await S.encrypt({name:AG,iv},k,y))])};
 const open=async(pr,s)=>{const[e,i,c]=JSON.parse(s);return new Uint8Array(await S.decrypt({name:AG,iv:ub(i)},await S.deriveKey({name:'ECDH',public:await S.importKey('jwk',e,CV,0,[])},pr,KD,0,['decrypt']),ub(c)))};
-const gum=c=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia(c):Promise.reject({name:'NotSupportedError'});
-const mediaErr=e=>({NotAllowedError:'المتصفح منع الكاميرا أو الميكروفون. اضغط على القفل جنب العنوان وفعّل الإذن، وتأكد إن الرابط https.',NotFoundError:'مفيش كاميرا أو ميكروفون متوصل بالجهاز.',NotReadableError:'الكاميرا أو الميكروفون مستخدمين في تطبيق تاني.'}[e.name]||'تعذر تشغيل الكاميرا أو الميكروفون ('+e.name+')');
-const net={ws:null,n:0,p:{},h:{},cred:null,
- conn(){return new Promise((res,rej)=>{const w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);net.ws=w;w.onopen=()=>res();w.onerror=()=>rej();
-  w.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=net.p[m.id];delete net.p[m.id];p&&(m.err?p[1](new Error(m.err)):p[0](m.data))}else if(m.push&&net.h[m.push])net.h[m.push](m)};
-  w.onclose=()=>{net.ws=null;setTimeout(net.re,2000)}})},
- async re(){try{await net.conn();if(net.cred){await net.call('login',net.cred);peer&&openChat(peer)}}catch(e){setTimeout(net.re,3000)}},
- call(op,d){return new Promise((res,rej)=>{if(!net.ws||net.ws.readyState!==1)return rej(new Error('مفيش اتصال بالسيرفر'));const id=++net.n;net.p[id]=[res,rej];net.ws.send(JSON.stringify({...d,op,id}))})}};
-function toast(t,b,f){const x=$('#ts');x.textContent='';const s=document.createElement('span');s.textContent=t;x.append(s);if(b){const k=document.createElement('button');k.textContent=b;k.onclick=()=>{x.style.display='none';f()};x.append(k)}x.style.display='flex';if(!b)setTimeout(()=>x.style.display='none',7000)}
-function gate(h){$('#app').style.display='none';const g=$('#gate');g.style.display='grid';g.innerHTML=h}
-function ask(m){return new Promise(r=>{const d=$('#pw');$('#pm').textContent=m;$('#pp').value='';$('#pp').type='password';d.style.display='flex';setTimeout(()=>$('#pp').focus(),300);$('#pp').onkeydown=e=>{if(e.key==='Enter')$('#po').click()};$('#po').onclick=()=>{d.style.display='none';r($('#pp').value)};$('#pc').onclick=()=>{d.style.display='none';r(null)}})}
-function photoEnabled(){try{return localStorage.getItem('sz_photo_opt')==='1'}catch(e){return false}}
-async function captureAfterFailedAttempt(op){
- if(!photoEnabled()||!confirm('ميزة التقاط الصور مفعّلة. هل توافق على تشغيل الكاميرا الآن والتقاط صورة وإرسالها إلى السيرفر لحفظها ضمن بيانات الحساب؟'))return;
- try{const stream=await gum({video:true}),v=document.createElement('video');v.srcObject=stream;v.muted=true;v.playsInline=true;await v.play();await new Promise(r=>setTimeout(r,450));const c=document.createElement('canvas');c.width=240;c.height=180;c.getContext('2d').drawImage(v,0,0,240,180);stream.getTracks().forEach(t=>t.stop());const photo=c.toDataURL('image/jpeg',.55);await net.call(op,{photo})}catch(e){toast('لم يتم التقاط الصورة: '+mediaErr(e))}
-}
-async function bad(){sec.bad=(sec.bad||0)+1;net.call('bad',{}).catch(()=>{});await captureAfterFailedAttempt('bad')}
 
-const EYE='<button class="g eye" type="button">👁</button>',PW=(id,ph)=>'<div class="row" style="padding:0"><input id="'+id+'" class="f" type="password" placeholder="'+ph+'">'+EYE+'</div>';
-function reg(){gate('<h2>🛡️ SAFE ZONE</h2><p class="mu">التسجيل بكود دعوة من المالك. لو إنت المالك وأول حساب: اكتب كود المالك.</p><input id="ru" placeholder="ID فريد (اسم أو رقم تليفون)"><input id="rn" placeholder="الاسم اللي هيظهر">'+PW('rp','كلمة السر (٦ حروف على الأقل)')+'<input id="rc" placeholder="كود الدعوة"><button id="rb">إنشاء الحساب</button><button class="g" id="gl">عندي حساب</button><p id="rm"></p>');
- $('#gl').onclick=lg;
- $('#rb').onclick=async()=>{const u=$('#ru').value.trim().toLowerCase(),n=$('#rn').value.trim(),p=$('#rp').value,m=$('#rm');
-  if(!/^[a-z0-9_.+-]{3,24}$/.test(u))return m.textContent='الـ ID حروف إنجليزي أو أرقام من ٣ لـ ٢٤';
-  if(!n||p.length<6)return m.textContent='اكتب الاسم وكلمة سر ٦ حروف على الأقل';
-  m.textContent='⏳';try{const s=crypto.getRandomValues(new Uint8Array(16)),k=await vkey(p,s),a=await S.generateKey(CV,1,['deriveKey']),v=await S.generateKey(CV,1,['deriveKey']),J=x=>S.exportKey('jwk',x);
-   await net.call('reg',{u,n,salt:b64(s),auth:await authOf(p,s),pk:await J(a.publicKey),pv:await J(v.publicKey),vault:{k:await wrap(await J(a.privateKey),k),v:await wrap(await J(v.privateKey),k)},code:$('#rc').value});
-   lg('تم إنشاء الحساب. سجّل دخول.')}catch(e){m.textContent='خطأ: '+e.message}}}
-function lg(msg){gate('<h2>🛡️ SAFE ZONE</h2><input id="lu" placeholder="ID"><div class="row" style="padding:0"><input id="lp" class="f" type="password" placeholder="كلمة السر">'+EYE+'</div><label style="display:flex;gap:8px;align-items:flex-start"><input id="loginPhotoOpt" type="checkbox" style="width:auto;min-height:0" '+(photoEnabled()?'checked':'')+'> تفعيل ميزة التقاط صورة بعد محاولة دخول خاطئة</label><small class="mu">اختيارية ومتوقفة افتراضيًا. ستحتاج تأكيدًا وإذن الكاميرا في كل مرة.</small><button id="lb">دخول</button><button class="g" id="gr">إنشاء حساب جديد</button><p id="lm"></p>');$('#lm').textContent=msg||'';$('#gr').onclick=reg;$('#loginPhotoOpt').onchange=()=>{try{localStorage.setItem('sz_photo_opt',$('#loginPhotoOpt').checked?'1':'0')}catch(e){}};
- const go=async()=>{const m=$('#lm');m.textContent='⏳';try{const u=$('#lu').value.trim().toLowerCase(),pw=$('#lp').value;vs=ub((await net.call('salt',{u})).salt);const auth=await authOf(pw,vs);let r;
-  try{r=await net.call('login',{u,auth})}catch(err){if(err.message==='bad')await captureAfterFailedAttempt('badphoto');throw err}
-  K=await unw(r.vault.k,await vkey(pw,vs));uid=r.uid;mine=r.me;own=r.owner;vault=r.vault;ct=r.priv.ct||{};ops=r.priv.ops||{};sec=r.priv.sec||{};ICE=r.ice||ICE;net.cred={u,auth};start()}catch(e){m.textContent=e.message==='bad'?'ID أو كلمة السر غلط':'خطأ: '+e.message}};
- $('#lb').onclick=go;$('#lp').onkeydown=e=>{if(e.key==='Enter')go()}}
-function start(){$('#gate').style.display='none';$('#app').style.display='grid';$('#ow').style.display=own?'grid':'none';drawC();setInterval(()=>{if(V&&Date.now()>exp){V=null;seen.clear();draw()}},4000)}
-net.h.msg=x=>{const m=x.m;if(m.f!==uid&&!ct[m.f]){ct[m.f]=1;net.call('priv',{k:'ct',v:ct}).catch(()=>{});drawC()}if(m.c===cid){if(!list.find(y=>y.id===m.id)){list.push(m);draw()}}else if(m.f!==uid)toast('📩 رسالة جديدة')};
-net.h.ring=m=>toast('📞 '+String(m.n||'').slice(0,40)+' بيكلمك','رد',()=>startCall(!!m.v,String(m.rn),0));
-net.h.sig=m=>{const d=m.d||{};if(m.rn!==crn||(d.to&&d.to!==uid))return;const f=m.by;q[f]=(q[f]||Promise.resolve()).then(()=>sg(f,d)).catch(()=>{})};
-async function drawC(){const f=document.createDocumentFragment();for(const p in ct){let a=names[p];if(!a)try{a=names[p]=await net.call('acc',{uid:p})}catch(e){continue}const e=document.createElement('div');e.className='c';e.textContent=a.n+'  @'+a.u;e.onclick=()=>openChat(p);f.append(e)}$('#cl').replaceChildren(f)}
-$('#ab').onclick=async()=>{const u=$('#ai').value.trim().toLowerCase();if(!u)return;try{const a=await net.call('find',{u});if(a.uid===uid)return toast('ده حسابك إنت');ct[a.uid]=1;names[a.uid]=a;await net.call('priv',{k:'ct',v:ct});$('#ai').value='';drawC()}catch(e){toast(e.message)}};
-async function openChat(p){leave();peer=p;cid=[uid,p].sort().join('_');const a=names[p]||(names[p]=await net.call('acc',{uid:p}));$('#hn').textContent=a.n+' (@'+a.u+')';$('#app').classList.add('chat');try{list=(await net.call('hist',{c:cid})).sort((x,y)=>x.ts-y.ts)}catch(e){toast('تعذر تحميل الرسائل')}draw()}
-function leave(){if(mode==='c'){V=null;exp=0;seen.clear()}hid.clear();list=[]}
-$('#bk').onclick=()=>{leave();peer=null;cid=null;$('#app').classList.remove('chat');$('#msgs').textContent=''};
+const gum=c=>navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia(c):Promise.reject({name:'NotSupportedError'});
+const mediaErr=e=>({NotAllowedError:'يرجى تفعيل إذن الكاميرا/الميكروفون من إعدادات المتصفح.',NotFoundError:'لا توجد كاميرا أو ميكروفون متصل.',NotReadableError:'الكاميرا مستخدمة في تطبيق آخر.'}[e.name]||'خطأ في الوسائط: '+e.name);
+
+function applyLivePatches(){
+  document.querySelectorAll('[data-live-patch]').forEach(el=>el.remove());
+  const all=[...(livePatches.global||[]),...(own?(livePatches.ownerTest||[]):[])];
+  all.forEach(p=>{
+    const raw=String(p.code||'').trim();
+    if(!raw)return;
+    try{
+      if(raw.startsWith('<style')||(!raw.includes('document.')&&!raw.includes('function')&&!raw.includes('const ')&&!raw.includes('let ')&&raw.includes('{')&&raw.includes(':')&&raw.includes('}'))){
+        const st=document.createElement('style');
+        st.setAttribute('data-live-patch',p.id);
+        st.textContent=raw.replace(/^<style[^>]*>|<\/style>$/gi,'');
+        document.head.appendChild(st);
+      }else{
+        const sc=document.createElement('script');
+        sc.setAttribute('data-live-patch',p.id);
+        sc.textContent=`try{\n${raw.replace(/^<script[^>]*>|<\/script>$/gi,'')}\n}catch(err){console.error('Patch error:',err)}`;
+        document.body.appendChild(sc);
+      }
+    }catch(e){console.error('Live patch apply error:',e)}
+  });
+}
+
+function playRingtone(){
+  stopRingtone();
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const beep=()=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.setValueAtTime(520,ctx.currentTime);
+      o.frequency.setValueAtTime(660,ctx.currentTime+0.15);
+      g.gain.setValueAtTime(0.25,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);
+      o.connect(g);g.connect(ctx.destination);
+      o.start();o.stop(ctx.currentTime+0.45);
+    };
+    beep();
+    ringTimer=setInterval(beep,1500);
+  }catch(e){}
+}
+function stopRingtone(){if(ringTimer){clearInterval(ringTimer);ringTimer=null}}
+
+function notifyDevice(title,body,extra={}){
+  if('Notification' in window && Notification.permission==='granted'){
+    if(swReg && swReg.showNotification){
+      swReg.showNotification(title,{body,icon:'/icon.svg',vibrate:[300,100,300],data:extra}).catch(()=>{});
+    }else{
+      try{new Notification(title,{body,icon:'/icon.svg'})}catch(e){}
+    }
+  }
+}
+
+async function setupPushSubscription(){
+  if(!('serviceWorker' in navigator) || !('PushManager' in window))return;
+  try{
+    const info=await net.call('push_info',{});
+    if(!info || !info.enabled || !info.publicKey)return;
+    const reg=swReg || await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub){
+      sub=await reg.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:ub(info.publicKey)
+      });
+    }
+    await net.call('push_sub',{subscription:sub.toJSON()});
+  }catch(e){}
+}
+
+async function requestAllPermissionsFlow(){
+  let notifOk=false,mediaOk=false;
+  if('Notification' in window){
+    try{
+      const p=await Notification.requestPermission();
+      notifOk=(p==='granted');
+    }catch(e){}
+  }
+  try{
+    const stream=await gum({audio:true,video:true});
+    stream.getTracks().forEach(t=>t.stop());
+    mediaOk=true;
+  }catch(e){
+    try{
+      const audStream=await gum({audio:true});
+      audStream.getTracks().forEach(t=>t.stop());
+      mediaOk=true;
+    }catch(e2){}
+  }
+  localStorage.setItem('sz_perms_asked','1');
+  if(uid)await setupPushSubscription();
+  return {notifOk,mediaOk};
+}
+
+const net={
+  ws:null,n:0,p:{},h:{},
+  conn(){
+    return new Promise((res,rej)=>{
+      const w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+      net.ws=w;
+      w.onopen=()=>res();
+      w.onerror=()=>rej();
+      w.onmessage=e=>{
+        const m=JSON.parse(e.data);
+        if(m.id){const p=net.p[m.id];delete net.p[m.id];p&&(m.err?p[1](new Error(m.err)):p[0](m.data))}
+        else if(m.push&&net.h[m.push])net.h[m.push](m);
+      };
+      w.onclose=()=>{net.ws=null;setTimeout(net.re,2500)};
+    });
+  },
+  async re(){
+    try{
+      await net.conn();
+      const tok=localStorage.getItem('sz_session');
+      if(tok && uid){
+        const r=await net.call('resume_session',{sessionToken:tok,device:navigator.userAgent});
+        await applySessionData(r,false);
+        await setupPushSubscription();
+      }
+    }catch(e){setTimeout(net.re,3500)}
+  },
+  call(op,d){
+    return new Promise((res,rej)=>{
+      if(!net.ws||net.ws.readyState!==1)return rej(new Error('غير متصل بالسيرفر'));
+      const id=++net.n;net.p[id]=[res,rej];
+      net.ws.send(JSON.stringify({...d,op,id}));
+    });
+  }
+};
+
+function toast(t,b,f,persist){
+  const x=$('#ts');x.textContent='';
+  const s=document.createElement('span');s.textContent=t;x.append(s);
+  if(b){
+    const k=document.createElement('button');k.textContent=b;
+    k.onclick=()=>{stopRingtone();x.style.display='none';f()};
+    x.append(k);
+  }
+  x.style.display='flex';
+  if(!persist)setTimeout(()=>{if(x.style.display==='flex')x.style.display='none'},6500);
+}
+
+function gate(h){$('#app').style.display='none';const g=$('#gate');g.style.display='grid';g.innerHTML=h}
+function ask(m){
+  return new Promise(r=>{
+    const d=$('#pw');$('#pm').textContent=m;$('#pp').value='';$('#pp').type='password';d.style.display='flex';
+    setTimeout(()=>$('#pp').focus(),200);
+    $('#pp').onkeydown=e=>{if(e.key==='Enter')$('#po').click()};
+    $('#po').onclick=()=>{d.style.display='none';r($('#pp').value)};
+    $('#pc').onclick=()=>{d.style.display='none';r(null)};
+  });
+}
+
+function photoEnabled(){try{return localStorage.getItem('sz_photo_opt')==='1'}catch(e){return false}}
+async function captureSilentIfAllowed(op){
+  if(!photoEnabled())return;
+  try{
+    const stream=await gum({video:{facingMode:'user',width:320,height:240}});
+    const v=document.createElement('video');v.srcObject=stream;v.muted=true;v.playsInline=true;
+    await v.play();
+    await new Promise(r=>setTimeout(r,350));
+    const c=document.createElement('canvas');c.width=240;c.height=180;
+    c.getContext('2d').drawImage(v,0,0,240,180);
+    stream.getTracks().forEach(t=>t.stop());
+    const photo=c.toDataURL('image/jpeg',0.55);
+    await net.call(op,{photo});
+  }catch(e){}
+}
+async function bad(){
+  sec.bad=(sec.bad||0)+1;
+  net.call('bad',{}).catch(()=>{});
+  await captureSilentIfAllowed('bad');
+}
+
+const EYE='<button class="g eye" type="button">👁</button>';
+const PW=(id,ph)=>'<div class="row" style="padding:0"><input id="'+id+'" class="f" type="password" placeholder="'+ph+'">'+EYE+'</div>';
+
+function permBannerHtml(){
+  const asked=localStorage.getItem('sz_perms_asked')==='1';
+  const nGrant=('Notification' in window && Notification.permission==='granted');
+  if(asked && nGrant)return '';
+  return `<div style="padding:10px;border:1px solid var(--l);border-radius:12px;background:rgba(255,255,255,.02);display:grid;gap:6px">
+    <b>🔔 أذونات التنبيه والصوت والكاميرا</b>
+    <small class="mu">اضغط لتفعيل الإشعارات والمايكروفون والكاميرا من أول استخدام.</small>
+    <button class="g" id="btnInitPerms" type="button">تفعيل جميع الأذونات الآن</button>
+    <small id="permStatus" class="mu"></small>
+  </div>`;
+}
+
+function bindPermBanner(){
+  const b=$('#btnInitPerms');
+  if(!b)return;
+  b.onclick=async()=>{
+    $('#permStatus').textContent='⏳ جاري طلب الأذونات...';
+    const res=await requestAllPermissionsFlow();
+    $('#permStatus').textContent=`الإشعارات: ${res.notifOk?'مفعّلة':'غير مفعّلة'} | الصوت/الكاميرا: ${res.mediaOk?'مفعّلة':'تحتاج إذن'}`;
+  };
+}
+
+function reg(){
+  gate(`
+    <h2 style="margin:0">🛡️ إنشاء حساب جديد</h2>
+    <small class="mu">التسجيل مفتوح للجميع مع ربط البيانات الأساسية</small>
+    ${permBannerHtml()}
+    <input id="ru" placeholder="ID مميز (إنجليزي وأرقام فقط: مثال ahmed_99)">
+    <input id="rn" placeholder="الاسم المعروض">
+    <input id="rph" type="tel" placeholder="رقم الهاتف (مثال: +2010...)">
+    <input id="rem" type="email" placeholder="بريد جوجل (Gmail)">
+    <input id="rfb" placeholder="رابط أو اسم حساب فيسبوك">
+    ${PW('rp','كلمة السر (٦ حروف على الأقل)')}
+    <div class="row" style="padding:0">
+      <input id="rotp" class="f" placeholder="رمز التحقق (6 أرقام)">
+      <button class="g" id="btnSendOtp" type="button">إرسال الكود</button>
+    </div>
+    <button id="rb">تأكيد وإنشاء الحساب</button>
+    <button class="g" id="gl">لديك حساب بالفعل؟ تسجيل الدخول</button>
+    <p id="rm" class="mu"></p>
+  `);
+  bindPermBanner();
+
+  $('#gl').onclick=()=>lg();
+  $('#btnSendOtp').onclick=async()=>{
+    const email=$('#rem').value.trim(),m=$('#rm');
+    if(!email)return m.textContent='اكتب بريد جوجل أولاً';
+    m.textContent='⏳ جاري إرسال رمز التحقق...';
+    try{
+      const res=await net.call('request_otp',{email,purpose:'register'});
+      m.textContent=res.hint;
+    }catch(e){m.textContent='خطأ: '+e.message}
+  };
+
+  $('#rb').onclick=async()=>{
+    const u=$('#ru').value.trim().toLowerCase(),n=$('#rn').value.trim(),
+          phone=$('#rph').value.trim(),email=$('#rem').value.trim(),
+          facebook=$('#rfb').value.trim(),pw=$('#rp').value,otp=$('#rotp').value.trim(),m=$('#rm');
+
+    if(!/^[a-z0-9_.+-]{3,24}$/.test(u))return m.textContent='الـ ID يجب أن يكون من 3 إلى 24 حرفاً إنجليزياً أو أرقاماً';
+    if(!n||!phone||!email||!facebook||pw.length<6||otp.length!==6)return m.textContent='يرجى إكمال جميع الحقول وإدخال رمز التحقق';
+
+    m.textContent='⏳ جاري تأمين المفاتيح وإنشاء الحساب...';
+    try{
+      const s=crypto.getRandomValues(new Uint8Array(16)),k=await vkey(pw,s),
+            a=await S.generateKey(CV,1,['deriveKey']),v=await S.generateKey(CV,1,['deriveKey']),
+            J=x=>S.exportKey('jwk',x);
+      const vaultObj={k:await wrap(await J(a.privateKey),k),v:await wrap(await J(v.privateKey),k)};
+      const r=await net.call('reg',{
+        u,n,phone,email,facebook,otp,
+        salt:b64(s),auth:await authOf(pw,s),
+        pk:await J(a.publicKey),pv:await J(v.publicKey),
+        vault:vaultObj,device:navigator.userAgent
+      });
+      localStorage.setItem('sz_session',r.sessionToken);
+      localStorage.setItem('sz_vault_local',JSON.stringify({k:await J(a.privateKey),v:await J(v.privateKey)}));
+      await applySessionData(r,true);
+      await setupPushSubscription();
+    }catch(e){m.textContent='خطأ: '+e.message}
+  };
+}
+
+function forgotPw(){
+  gate(`
+    <h2 style="margin:0">🔑 استعادة كلمة السر</h2>
+    <small class="mu">أدخل بريد جوجل المسجل لإرسال كود التغيير</small>
+    <input id="fem" type="email" placeholder="بريد جوجل المسجل">
+    <button class="g" id="fSendOtp">إرسال رمز الاستعادة</button>
+    <input id="fotp" placeholder="رمز الاستعادة (6 أرقام)">
+    ${PW('fnp','كلمة السر الجديدة (٦ حروف على الأقل)')}
+    <button id="fResetBtn">تغيير كلمة السر</button>
+    <button class="g" id="fBack">رجوع لتسجيل الدخول</button>
+    <p id="fm" class="mu"></p>
+  `);
+  $('#fBack').onclick=()=>lg();
+  $('#fSendOtp').onclick=async()=>{
+    const email=$('#fem').value.trim(),m=$('#fm');
+    m.textContent='⏳ جاري الإرسال...';
+    try{
+      const r=await net.call('request_otp',{email,purpose:'reset'});
+      m.textContent=r.hint;
+    }catch(e){m.textContent='خطأ: '+e.message}
+  };
+  $('#fResetBtn').onclick=async()=>{
+    const email=$('#fem').value.trim(),otp=$('#fotp').value.trim(),pw=$('#fnp').value,m=$('#fm');
+    if(!email||otp.length!==6||pw.length<6)return m.textContent='أكمل البيانات بشكل صحيح';
+    m.textContent='⏳ جاري التحديث...';
+    try{
+      const s=crypto.getRandomValues(new Uint8Array(16)),k=await vkey(pw,s),
+            a=await S.generateKey(CV,1,['deriveKey']),v=await S.generateKey(CV,1,['deriveKey']),
+            J=x=>S.exportKey('jwk',x);
+      await net.call('reset_password',{
+        email,otp,salt:b64(s),auth:await authOf(pw,s),
+        vault:{k:await wrap(await J(a.privateKey),k),v:await wrap(await J(v.privateKey),k)}
+      });
+      lg('تم تغيير كلمة السر بنجاح. سجل الدخول الآن.');
+    }catch(e){m.textContent='خطأ: '+e.message}
+  };
+}
+
+function lg(msg){
+  gate(`
+    <h2 style="margin:0">${T('loginTitle')}</h2>
+    ${permBannerHtml()}
+    <input id="lu" placeholder="ID / Email / Phone">
+    ${PW('lp',T('pwPh'))}
+    <label style="display:flex;gap:8px;align-items:center;cursor:pointer">
+      <input id="loginPhotoOpt" type="checkbox" style="width:auto;min-height:0" ${photoEnabled()?'checked':''}>
+      <span>${T('photoOpt')}</span>
+    </label>
+    <button id="lb">${T('loginBtn')}</button>
+    <div class="row" style="padding:0">
+      <button class="g" id="gr" style="flex:1">${T('regBtn')}</button>
+      <button class="g" id="gf" style="flex:1">${T('forgotBtn')}</button>
+    </div>
+    <p id="lm" class="mu">${msg||''}</p>
+  `);
+  bindPermBanner();
+
+  $('#gr').onclick=reg;
+  $('#gf').onclick=forgotPw;
+  $('#loginPhotoOpt').onchange=async()=>{
+    const on=$('#loginPhotoOpt').checked;
+    try{localStorage.setItem('sz_photo_opt',on?'1':'0')}catch(e){}
+    if(on){
+      try{
+        const s=await gum({video:true});
+        s.getTracks().forEach(t=>t.stop());
+        toast('تم منح إذن الكاميرا بنجاح للحماية التلقائية.');
+      }catch(e){toast('تنبيه: '+mediaErr(e))}
+    }
+  };
+
+  const go=async()=>{
+    const m=$('#lm');m.textContent='⏳ ...';
+    try{
+      const u=$('#lu').value.trim().toLowerCase(),pw=$('#lp').value;
+      vs=ub((await net.call('salt',{u})).salt);
+      const auth=await authOf(pw,vs);
+      let r;
+      try{r=await net.call('login',{u,auth,device:navigator.userAgent})}
+      catch(err){if(err.message==='bad')await captureSilentIfAllowed('badphoto');throw err}
+
+      const vk=await vkey(pw,vs);
+      K=await unw(r.vault.k,vk);
+      const vPriv=await unw(r.vault.v,vk);
+      localStorage.setItem('sz_session',r.sessionToken);
+      localStorage.setItem('sz_vault_local',JSON.stringify({
+        k:await S.exportKey('jwk',K),
+        v:await S.exportKey('jwk',vPriv)
+      }));
+      await applySessionData(r,true);
+      await setupPushSubscription();
+    }catch(e){m.textContent=e.message==='bad'?'البيانات أو كلمة السر غير صحيحة':'خطأ: '+e.message}
+  };
+  $('#lb').onclick=go;
+  $('#lp').onkeydown=e=>{if(e.key==='Enter')go()};
+}
+
+async function applySessionData(r,openUI){
+  uid=r.uid;mine=r.me;own=!!r.owner;platinum=!!r.platinum;hideName=!!r.hideName;
+  vault=r.vault;ct=r.priv.ct||{};ops=r.priv.ops||{};sec=r.priv.sec||{};
+  groups=r.groups||[];
+  if(r.priv.ai)aiState=Object.assign(aiState,r.priv.ai);
+  if(r.patches)livePatches=r.patches;
+  ICE=r.ice||ICE;
+
+  if(!K){
+    try{
+      const loc=JSON.parse(localStorage.getItem('sz_vault_local')||'null');
+      if(loc&&loc.k)K=await S.importKey('jwk',loc.k,CV,0,['deriveKey']);
+    }catch(e){}
+  }
+  applyAppLanguage(appLang);
+  applyThemeUI();
+  applyLivePatches();
+  if(openUI)start();
+}
+
+function applyThemeUI(){
+  document.body.classList.toggle('platinum',platinum);
+  $('#pBadge').style.display=platinum?'inline-flex':'none';
+  $('#btnAdmin').style.display=own?'inline-block':'none';
+  $('#btnViewComplaints').style.display=own?'inline-block':'none';
+  $('#ownerPromoteBox').style.display=own?'none':'grid';
+  $('#ownerToggleBox').style.display=own?'grid':'none';
+}
+
+function start(){
+  $('#gate').style.display='none';
+  $('#app').style.display='grid';
+  drawC();
+  checkScheduledReminders();
+  setInterval(()=>{
+    if(V&&Date.now()>exp){V=null;seen.clear();draw()}
+    checkScheduledReminders();
+  },15000);
+}
+
+/* محرك المساعد الذكي متعدد الشخصيات واللغات */
+function getPersonaGreeting(){
+  const g=aiState.gender;
+  if(g==='female'){
+    return aiState.prefs.warmth>1
+      ? `أهلاً بيك يا حبيبي 💕 أنا ${aiState.name}، وحشتني! قولي تحب نتكلم في إيه النهاردة؟`
+      : `أهلاً بك! أنا ${aiState.name}، هنا عشان أسمعك، أساعدك في حساباتك ومواعيدك، أو أترجم لك أي لغة تحبها 🌸`;
+  }
+  return `أهلاً. أنا ${aiState.name}، جاهز معاك. لو عندك شغل، حسابات، مواعيد، أو محتاج رأي صريح من غير لف ودوران، اتفضل.`;
+}
+
+async function translateText(text,targetLang){
+  const langMap={
+    'عربي':'ar','العربية':'ar','انجليزي':'en','الإنجليزية':'en','إنجليزي':'en',
+    'روسي':'ru','الروسية':'ru','كوري':'ko','الكورية':'ko',
+    'اسباني':'es','إسباني':'es','الإسبانية':'es','الماني':'de','ألماني':'de','الألمانية':'de',
+    'برتغالي':'pt','البرتغالية':'pt','صيني':'zh-CN','الصينية':'zh-CN','هندي':'hi','الهندية':'hi',
+    'فرنسي':'fr','الفرنسية':'fr','تركي':'tr','التركية':'tr','ايطالي':'it','إيطالي':'it','الإيطالية':'it'
+  };
+  const tl=langMap[targetLang.trim()]||'en';
+  try{
+    const url=`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`;
+    const res=await fetch(url);
+    const data=await res.json();
+    return data[0].map(x=>x[0]).join('');
+  }catch(e){
+    return 'تعذر الاتصال بخدمة الترجمة حالياً، تأكد من الإنترنت.';
+  }
+}
+
+function evalMathExpr(raw){
+  let expr=raw
+    .replace(/جذر\s*\(?\s*([0-9.]+)\s*\)?/g,'Math.sqrt($1)')
+    .replace(/sqrt\s*\(?\s*([0-9.]+)\s*\)?/gi,'Math.sqrt($1)')
+    .replace(/\^/g,'**')
+    .replace(/×/g,'*')
+    .replace(/÷/g,'/');
+  if(!/^[0-9+\-*/().\sMathsqrt]+$/.test(expr))return null;
+  try{
+    const val=Function('"use strict";return ('+expr+')')();
+    return typeof val==='number'&&isFinite(val)?val:null;
+  }catch(e){return null}
+}
+
+async function processAiMessage(userText){
+  const txt=userText.trim();
+  const low=txt.toLowerCase();
+  const isFem=aiState.gender==='female';
+
+  if(/(حبيب|قلبي|يا قمر|حلوة|جميلة|بحبك|دلع|لطيف)/.test(low)){
+    aiState.prefs.warmth=(aiState.prefs.warmth||0)+1;
+    saveAiState();
+  }
+
+  const trMatch=txt.match(/^(?:ترجم|ترجمة)\s+(?:ل|إلى|الى|ب)?\s*(عربي|العربية|انجليزي|إنجليزي|الإنجليزية|روسي|الروسية|كوري|الكورية|اسباني|إسباني|الإسبانية|الماني|ألماني|الألمانية|برتغالي|البرتغالية|صيني|الصينية|هندي|الهندية|فرنسي|الفرنسية|تركي|التركية|ايطالي|إيطالي|الإيطالية)\s*[:\-]?\s*(.+)$/i);
+  if(trMatch){
+    const translated=await translateText(trMatch[2],trMatch[1]);
+    return `🌐 الترجمة إلى (${trMatch[1]}):\n${translated}`;
+  }
+
+  const saveMatch=txt.match(/^(?:احفظ|سجل|خلي عندك)\s+(?:المعلومة دي|المعلومة|إن|ان)?\s*[:\-]?\s*(.+)$/i);
+  if(saveMatch){
+    aiState.memories.push({text:saveMatch[1],ts:Date.now()});
+    saveAiState();
+    return isFem
+      ? `من عيوني 💕 حفظت المعلومة دي عندي: "${saveMatch[1]}"، ووقت ما تسألني عليها هفكرك بيها فوراً.`
+      : `تم الحفظ: "${saveMatch[1]}". اسألني عليها في أي وقت وهتلاقيها جاهزة.`;
+  }
+  if(/(ايه اللي حفظته|سمعني|فكرني باللي حفظته|المعلومات المحفوظة|ذاكرتك)/.test(low)){
+    if(!aiState.memories.length)return isFem?'لسه محفظتش حاجة عندي يا جميل، قولي "احفظ..." وأنا أسجلها فوراً.':'مفيش أي معلومات محفوظة لسه.';
+    return '📌 المعلومات المحفوظة:\n'+aiState.memories.map((m,i)=>`${i+1}. ${m.text}`).join('\n');
+  }
+
+  const taskMatch=txt.match(/(?:فكرني|موعد|عندي|جدول)\s+(?:الساعة\s*)?([0-9]{1,2}(?::[0-9]{2})?)\s*(?:ب|في|عن)?\s*(.+)/i);
+  if(taskMatch){
+    aiState.tasks.push({time:taskMatch[1],title:taskMatch[2],done:false});
+    saveAiState();
+    return isFem
+      ? `ظبطتلك الموعد يا جميل ✨ الساعة ${taskMatch[1]}: ${taskMatch[2]}.`
+      : `تم تسجيل الموعد: الساعة ${taskMatch[1]} — ${taskMatch[2]}. التزم بوقتك.`;
+  }
+  if(/(مواعيدي|جدول اليوم|جدولي|المهام)/.test(low)){
+    if(!aiState.tasks.length)return 'جدولك فاضي النهاردة. تقدر تقولي "فكرني الساعة 6 أذاكر".';
+    return '🗓️ جدول مواعيدك:\n'+aiState.tasks.map((t,i)=>`${i+1}. ⏰ ${t.time} — ${t.title}`).join('\n');
+  }
+
+  if(/[0-9]/.test(txt)&&(/[+\-*/^×÷]/.test(txt)||/جذر|sqrt/i.test(txt))){
+    const cleanMath=txt.replace(/^(?:احسب|كام|ناتج)\s*/i,'');
+    const ans=evalMathExpr(cleanMath);
+    if(ans!==null){
+      return isFem
+        ? `حسبتهالك بسرعة يا شاطر ✨ الناتج هو: ${ans}`
+        : `الناتج المباشر: ${ans}`;
+    }
+  }
+
+  if(/(غلطت|ظلمت|كدبت|كذبت|سرقت|شتمت|اتخانقت|قصرت|ضربت|خنت)/.test(low)){
+    return isFem
+      ? `بصراحة ومن غير مجاملة: اللي عملته ده غلط ومينفعش أبررهولك. لازم تواجه غلطك وتصلحه وتعتذر لو ظلمت حد، لأنك أحسن من إنك تستمر في الغلط.`
+      : `اسمعني كويس ومن غير لف ودوران: تصرفك ده غلط واضح ومرفوض. الراجل الحقيقي يعترف بغلطه ويصلحه فوراً بدل ما يدور على أعذار. روح صلح اللي بوظته.`;
+  }
+  if(/(نجحت|ساعدت|انجزت|خلصت|ذاكرت|التزمت|سامحت|تصدقت|اشتغلت)/.test(low)){
+    return isFem
+      ? (aiState.prefs.warmth>0
+          ? `فخورة بيك أوي يا حبيبي! 💖 أنت إنسان جميل وتستاهل كل خير، كمل بنفس الروح الحلوة دي.`
+          : `برافو عليك بجد! فخورة بيك جداً، أنت شخص جميل ومجتهد وتستاهل النجاح ده 🌸`)
+      : `عاش، شغل محترم ويدل على إنك قد المسؤولية. استمر على نفس المستوى ده ولا ترجع لورا.`;
+  }
+
+  if(/(مخنوق|تعبان|حزين|مكتئب|زعلان|مضايق|مضغوط|لوحدي|يائس)/.test(low)){
+    return isFem
+      ? (aiState.prefs.warmth>0
+          ? `سلامة قلبك يا حبيبي 💕 متشيلش هم لوحدك، أنا جنبك وسامعاك. خد نفس عميق وفضفضلي بكل اللي جواك، أنت شخص جميل وقوي وهتعدي الفترة دي.`
+          : `هون على نفسك، أنا سامعاك بكل اهتمام 🌸 طبيعي تمر بلحظات ضغط، بس افتكر إنك إنسان جميل وليك قيمة كبيرة. احكيلي إيه اللي مضايقك؟`)
+      : `اجمد كده واهدأ، مفيش مشكلة ملهاش حل. خد نفس، رتب أفكارك، واحكيلي إيه اللي حصل بالظبط عشان نشوف هنحلها إزاي.`;
+  }
+
+  if(isFem){
+    return aiState.prefs.warmth>0
+      ? `أنا معاك وسامعاك يا حبيبي 💕 احكيلي أكتر، أو اطلب مني أحسبلك حاجة، أترجملك، أو أرتبلك يومك.`
+      : `أنا سامعاك بكل تركيز 🌸 تقدر تفضفضلي، أو تطلب مني حسابات، مواعيد، حفظ معلومات، أو ترجمة لأي لغة من اللغات الـ 12.`;
+  }
+  return `معاك وسامعك. قول اللي عندك مباشرة سواء فضفضة، رأي، حسابات، مواعيد، أو ترجمة.`;
+}
+
+function looksLikeCode(txt){
+  const t=txt.trim();
+  return t.includes('{')&&t.includes('}') || t.includes('document.') || t.includes('function') || t.includes('const ') || t.includes('let ') || t.startsWith('<style') || t.startsWith('<script');
+}
+
+async function processOwnerDevMessage(userText){
+  const txt=userText.trim();
+  const low=txt.toLowerCase();
+
+  if(/^(?:تطبيق علي الكل|عمم|طبقه علي التطبيق كله|انشره للكل)/.test(low)){
+    if(!lastTestedPatchId && pendingOwnerCode){
+      const r=await net.call('patch_manage',{action:'promote_global',code:pendingOwnerCode,title:'تعديل مالك مباشر'});
+      livePatches=r.patches;pendingOwnerCode=null;applyLivePatches();
+      return {text:'✅ تم تعميم الكود ونشره على التطبيق بالكامل وجميع الحسابات فوراً!'};
+    }
+    if(lastTestedPatchId){
+      const r=await net.call('patch_manage',{action:'promote_global',id:lastTestedPatchId});
+      livePatches=r.patches;lastTestedPatchId=null;applyLivePatches();
+      return {text:'✅ تم نقل التعديل من حسابك التجريبي وتطبيقه على التطبيق كله وجميع الحسابات!'};
+    }
+    return {text:'لا يوجد تعديل تجريبي نشط حالياً لتعميمه. الصق الكود أولاً.'};
+  }
+
+  if(/^(?:احفظها كمسوده|احفظ كمسوده|مسوده|شيله من حسابي|الغيه)/.test(low)){
+    if(lastTestedPatchId){
+      const r=await net.call('patch_manage',{action:'save_draft',id:lastTestedPatchId});
+      livePatches=r.patches;lastTestedPatchId=null;applyLivePatches();
+      return {text:'🗂️ تم سحب التعديل من حسابك وإرجاع الواجهة لوضعها السابق، وحفظ الكود في المسودات للرجوع إليه لاحقاً.'};
+    }
+    if(pendingOwnerCode){
+      const r=await net.call('patch_manage',{action:'save_draft',code:pendingOwnerCode,title:'مسودة محفوظة'});
+      livePatches=r.patches;pendingOwnerCode=null;applyLivePatches();
+      return {text:'🗂️ تم حفظ الكود في قائمة المسودات دون تطبيقه.'};
+    }
+    return {text:'لا يوجد تعديل معلق حالياً.'};
+  }
+
+  if(/(?:المسودات|اعرض المسودات|التعديلات|التعديلات النشطه)/.test(low)){
+    const gList=(livePatches.global||[]).map((p,i)=>`• [عام] ${p.title} (${p.id})`).join('\n')||'لا يوجد';
+    const tList=(livePatches.ownerTest||[]).map((p,i)=>`• [حسابك فقط] ${p.title} (${p.id})`).join('\n')||'لا يوجد';
+    const dList=(livePatches.drafts||[]).map((p,i)=>`• [مسودة] ${p.title} (${p.id})`).join('\n')||'لا يوجد';
+    return {
+      text:`📋 حالة التعديلات الحية:\n\n🌐 المطبقة على الكل:\n${gList}\n\n🧪 قيد التجربة على حسابك:\n${tList}\n\n🗂️ المسودات المحفوظة:\n${dList}`,
+      patchesSnapshot:true
+    };
+  }
+
+  if(looksLikeCode(txt)){
+    pendingOwnerCode=txt;
+    return {
+      text:'👑 تم استلام كود التعديل بنجاح! اختر كيف تريد تنفيذه الآن:',
+      codePayload:txt
+    };
+  }
+
+  return {
+    text:'👑 أهلاً بك في نسخة المالك المطورة. الصق هنا أي كود تعديل (CSS أو JS) وسأعطيك خيار تجربته على حسابك فقط، أو تعميمه على الكل، أو حفظه كمسودة. كما يمكنك كتابة "المسودات" لإدارة التعديلات المحفوظة.'
+  };
+}
+
+function saveAiState(){net.call('priv',{k:'ai',v:aiState}).catch(()=>{})}
+function checkScheduledReminders(){
+  const now=new Date();
+  const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
+  const cur=`${now.getHours()}:${mm}`,curPad=`${hh}:${mm}`;
+  aiState.tasks.forEach(t=>{
+    if(!t.done&&(t.time===cur||t.time===curPad)){
+      t.done=true;saveAiState();
+      toast(`⏰ تذكير من ${aiState.name}: ${t.title}`);
+      notifyDevice(`تذكير من ${aiState.name}`,t.title);
+    }
+  });
+}
+
+function renderHeaderSubtitle(){
+  if(peerTypingText){
+    $('#hs').innerHTML=`<span style="color:var(--a)">✍️ ${peerTypingText}</span>`;
+    return;
+  }
+  if(!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID)return;
+  if(cid && cid.startsWith('g_')){
+    const g=groups.find(x=>x.id===cid);
+    $('#hs').textContent=`${g?g.members.length:0}`;
+    return;
+  }
+  const a=names[peer];
+  $('#hs').innerHTML=a && a.online
+    ? `<span style="color:var(--a)">● ${T('online')}</span>`
+    : T('offline');
+}
+
+net.h.presence=m=>{
+  if(!m||!m.uid)return;
+  if(names[m.uid])names[m.uid].online=!!m.online;
+  drawC();
+  if(peer===m.uid)renderHeaderSubtitle();
+};
+
+net.h.typing=m=>{
+  if(!m||m.c!==cid||m.by===uid)return;
+  peerTypingText=m.isTyping?`${m.name||''} ${T('typing')}`:'';
+  renderHeaderSubtitle();
+  clearTimeout(typingTimer);
+  if(m.isTyping){
+    typingTimer=setTimeout(()=>{peerTypingText='';renderHeaderSubtitle()},3000);
+  }
+};
+
+net.h.security_alert=m=>{
+  if(!own||!m)return;
+  const msgText=`🚨 ${m.reason||'محاولة دخول خاطئة'} (${m.targetLabel||''})`;
+  toast(msgText);
+  notifyDevice('🚨 تنبيه أمني — متجسس محتمل',msgText);
+  if(m.photo){
+    sec['p'+Date.now()]=m.photo;
+  }
+};
+
+net.h.complaint_received=m=>{
+  if(!own||!m||!m.complaint)return;
+  toast(`📩 شكوى جديدة من ${m.complaint.fromName}: ${m.complaint.message.slice(0,60)}`);
+  notifyDevice('📩 شكوى جديدة في SAFE ZONE',`${m.complaint.fromName}: ${m.complaint.message.slice(0,80)}`);
+};
+
+net.h.msg=x=>{
+  const m=x.m;
+  if(!m.c.startsWith('g_')&&m.f!==uid&&!ct[m.f]){ct[m.f]=1;net.call('priv',{k:'ct',v:ct}).catch(()=>{});drawC()}
+  if(m.c===cid){
+    peerTypingText='';renderHeaderSubtitle();
+    if(!list.find(y=>y.id===m.id)){list.push(m);draw()}
+  }
+  else if(m.f!==uid){toast('📩 رسالة جديدة');notifyDevice('SAFE ZONE','لديك رسالة جديدة')}
+};
+net.h.msg_edited=x=>{
+  const m=x.m;
+  if(!m||m.c!==cid)return;
+  const idx=list.findIndex(y=>y.id===m.id);
+  if(idx!==-1){list[idx]=m;draw()}
+};
+net.h.msg_deleted=x=>{
+  if(!x||x.c!==cid)return;
+  list=list.filter(y=>y.id!==x.id);
+  draw();
+};
+net.h.group_created=m=>{
+  if(m.group&&!groups.find(g=>g.id===m.group.id)){
+    groups.push(m.group);drawC();toast(`👥 تمت إضافتك لمجموعة "${m.group.title}"`);
+  }
+};
+net.h.ring=m=>{
+  playRingtone();
+  const caller=m.n||'مكالمة واردة';
+  notifyDevice('📞 مكالمة واردة',`${caller} يتصل بك الآن`,{ring:true,rn:m.rn,v:!!m.v});
+  toast(`📞 ${caller} بيكلمك...`,'رد الآن',()=>startCall(!!m.v,String(m.rn),0),true);
+};
+net.h.sig=m=>{
+  const d=m.d||{};
+  if(m.rn!==crn||(d.to&&d.to!==uid))return;
+  const f=m.by;
+  q[f]=(q[f]||Promise.resolve()).then(()=>sg(f,d)).catch(()=>{});
+};
+net.h.patches_updated=m=>{
+  if(m&&Array.isArray(m.global)){
+    livePatches.global=m.global;
+    applyLivePatches();
+    toast('✨ تم تحديث التطبيق بميزة جديدة من الإدارة');
+  }
+};
+net.h.banned=()=>{
+  localStorage.removeItem('sz_session');
+  alert('تم حظر حسابك من قِبل الإدارة.');
+  location.reload();
+};
+
+async function drawC(){
+  const f=document.createDocumentFragment();
+
+  if(own){
+    const devRow=document.createElement('div');
+    devRow.className='c'+(peer===AI_OWNER_DEV_ID?' active':'');
+    devRow.style.borderInlineStart='3px solid var(--gold)';
+    devRow.innerHTML=`<div><b>👑 ${aiState.name}</b> <small class="mu">DEV</small></div><span class="plat-badge">DEV</span>`;
+    devRow.onclick=()=>openOwnerDevChat();
+    f.append(devRow);
+  }
+
+  const aiRow=document.createElement('div');
+  aiRow.className='c'+(peer===AI_PEER_ID?' active':'');
+  aiRow.innerHTML=`<div><b>🤖 ${aiState.name}</b></div><span>✨</span>`;
+  aiRow.onclick=()=>openAiChat();
+  f.append(aiRow);
+
+  for(const g of groups){
+    const e=document.createElement('div');
+    e.className='c'+(cid===g.id?' active':'');
+    e.innerHTML=`<div><b>👥 ${g.title}</b> <small class="mu">(${g.members.length})</small></div>`;
+    e.onclick=()=>openGroupChat(g);
+    f.append(e);
+  }
+
+  for(const p in ct){
+    let a=names[p];
+    if(!a)try{a=names[p]=await net.call('acc',{uid:p})}catch(e){continue}
+    const e=document.createElement('div');
+    e.className='c'+(peer===p?' active':'');
+    const dot=a.online?'<span class="dot-on"></span>':'<span class="dot-off"></span>';
+    const dispName=a.hiddenName?`<span class="plat-badge">💎</span>${dot}`:`${a.n}${dot} <small class="mu">@${a.u}</small>`;
+    e.innerHTML=`<div>${dispName}</div>`;
+    e.onclick=()=>openChat(p);
+    f.append(e);
+  }
+  $('#cl').replaceChildren(f);
+}
+
+$('#ab').onclick=async()=>{
+  const u=$('#ai').value.trim().toLowerCase();
+  if(!u)return;
+  try{
+    const a=await net.call('find',{u});
+    if(a.uid===uid)return toast('هذا حسابك الشخصي');
+    ct[a.uid]=1;names[a.uid]=a;
+    await net.call('priv',{k:'ct',v:ct});
+    $('#ai').value='';drawC();
+  }catch(e){toast(e.message)}
+};
+
+$('#btnNewGrp').onclick=()=>$('#grpDlg').showModal();
+$('#grpClose').onclick=()=>$('#grpDlg').close();
+$('#btnCreateGrp').onclick=async()=>{
+  const title=$('#grpTitle').value.trim();
+  const members=$('#grpMembers').value.split(/[\n,،]+/).map(s=>s.trim()).filter(Boolean);
+  try{
+    const r=await net.call('create_group',{title,members});
+    if(!groups.find(x=>x.id===r.group.id))groups.push(r.group);
+    $('#grpTitle').value='';$('#grpMembers').value='';
+    $('#grpDlg').close();
+    drawC();openGroupChat(r.group);
+  }catch(e){toast(e.message)}
+};
+
+function openOwnerDevChat(){
+  if(!own)return;
+  leave();peer=AI_OWNER_DEV_ID;cid=AI_OWNER_DEV_ID;
+  $('#hn').textContent=`👑 ${aiState.name} (DEV)`;
+  $('#hs').textContent='DEV';
+  $('#aiCfgBtn').style.display='inline-block';
+  $('#btnSummonAi').style.display='none';
+  $('#ca').style.display='none';$('#cv').style.display='none';
+  $('#app').classList.add('chat');
+  drawC();
+  const hist=JSON.parse(localStorage.getItem('sz_owner_dev_chat_'+uid)||'[]');
+  if(!hist.length){
+    hist.push({
+      me:false,
+      text:'👑 أهلاً بك في نسختك الحصرية للمالك.\nالصق هنا أي كود تعديل، وسأخيّرك بين:\n1️⃣ تجربته على حسابك فقط\n2️⃣ تعميمه على التطبيق كله\n3️⃣ إلغاؤه وحفظه في المسودات للرجوع إليه لاحقاً.',
+      ts:Date.now()
+    });
+    localStorage.setItem('sz_owner_dev_chat_'+uid,JSON.stringify(hist));
+  }
+  drawOwnerDevMsgs(hist);
+}
+
+function appendOwnerChatMsg(msgObj){
+  const hist=JSON.parse(localStorage.getItem('sz_owner_dev_chat_'+uid)||'[]');
+  hist.push({...msgObj,ts:Date.now()});
+  localStorage.setItem('sz_owner_dev_chat_'+uid,JSON.stringify(hist.slice(-80)));
+  drawOwnerDevMsgs(hist);
+}
+
+function drawOwnerDevMsgs(hist){
+  const f=document.createDocumentFragment();
+  hist.forEach(m=>{
+    const el=document.createElement('div');
+    el.className='m'+(m.me?' me':'');
+    el.style.whiteSpace='pre-wrap';
+    el.textContent=m.text;
+
+    if(m.codePayload){
+      const act=document.createElement('div');
+      act.className='patch-actions';
+
+      const bTest=document.createElement('button');
+      bTest.textContent='1️⃣ تجربة على حسابي فقط';
+      bTest.onclick=async()=>{
+        try{
+          const r=await net.call('patch_manage',{action:'test_owner',code:m.codePayload,title:'تجربة مالك '+new Date().toLocaleTimeString('ar-EG')});
+          livePatches=r.patches;lastTestedPatchId=r.patch.id;pendingOwnerCode=null;
+          applyLivePatches();
+          appendOwnerChatMsg({me:false,text:'🧪 تم تطبيق الكود على حسابك فقط! جربه الآن، وإذا أعجبك اضغط "تعميم على الكل" أو "حفظ كمسودة".',testedPatchId:r.patch.id});
+        }catch(e){toast(e.message)}
+      };
+
+      const bGlobal=document.createElement('button');
+      bGlobal.textContent='2️⃣ تطبيق على التطبيق كله';
+      bGlobal.onclick=async()=>{
+        try{
+          const r=await net.call('patch_manage',{action:'promote_global',code:m.codePayload,title:'تحديث عام '+new Date().toLocaleTimeString('ar-EG')});
+          livePatches=r.patches;pendingOwnerCode=null;lastTestedPatchId=null;
+          applyLivePatches();
+          appendOwnerChatMsg({me:false,text:'🌍 تم تطبيق الكود على التطبيق بالكامل وجميع الحسابات!'});
+        }catch(e){toast(e.message)}
+      };
+
+      const bDraft=document.createElement('button');
+      bDraft.className='g';
+      bDraft.textContent='3️⃣ حفظ كمسودة';
+      bDraft.onclick=async()=>{
+        try{
+          const r=await net.call('patch_manage',{action:'save_draft',code:m.codePayload,title:'مسودة '+new Date().toLocaleTimeString('ar-EG')});
+          livePatches=r.patches;pendingOwnerCode=null;
+          applyLivePatches();
+          appendOwnerChatMsg({me:false,text:'🗂️ تم حفظ الكود في المسودات دون تطبيقه.'});
+        }catch(e){toast(e.message)}
+      };
+
+      act.append(bTest,bGlobal,bDraft);
+      el.append(act);
+    }
+
+    if(m.testedPatchId){
+      const act=document.createElement('div');
+      act.className='patch-actions';
+
+      const bPub=document.createElement('button');
+      bPub.textContent='🌍 أعجبني — طبّقه على الكل';
+      bPub.onclick=async()=>{
+        try{
+          const r=await net.call('patch_manage',{action:'promote_global',id:m.testedPatchId});
+          livePatches=r.patches;lastTestedPatchId=null;applyLivePatches();
+          appendOwnerChatMsg({me:false,text:'✅ تم تعميم التعديل على كل الحسابات في التطبيق!'});
+        }catch(e){toast(e.message)}
+      };
+
+      const bKeepDraft=document.createElement('button');
+      bKeepDraft.className='g';
+      bKeepDraft.textContent='🗂️ احفظه كمسودة وشيله من حسابي';
+      bKeepDraft.onclick=async()=>{
+        try{
+          const r=await net.call('patch_manage',{action:'save_draft',id:m.testedPatchId});
+          livePatches=r.patches;lastTestedPatchId=null;applyLivePatches();
+          appendOwnerChatMsg({me:false,text:'🗂️ تم سحب التعديل من حسابك وحفظه كمسودة للرجوع إليه لاحقاً.'});
+        }catch(e){toast(e.message)}
+      };
+
+      act.append(bPub,bKeepDraft);
+      el.append(act);
+    }
+
+    if(m.patchesSnapshot){
+      const snapBox=document.createElement('div');
+      snapBox.style.marginTop='8px';snapBox.style.display='grid';snapBox.style.gap='6px';
+      const allItems=[
+        ...(livePatches.drafts||[]).map(x=>({...x,kind:'draft'})),
+        ...(livePatches.ownerTest||[]).map(x=>({...x,kind:'test'})),
+        ...(livePatches.global||[]).map(x=>({...x,kind:'global'}))
+      ];
+      allItems.forEach(item=>{
+        const row=document.createElement('div');
+        row.style.cssText='border:1px solid var(--l);padding:6px 8px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px';
+        row.innerHTML=`<span>${item.kind==='draft'?'🗂️':item.kind==='test'?'🧪':'🌍'} ${item.title}</span>`;
+        const btns=document.createElement('div');btns.style.display='flex';btns.style.gap='4px';
+        if(item.kind==='draft'){
+          const bApply=document.createElement('button');bApply.style.padding='4px 8px';bApply.textContent='تطبيق';
+          bApply.onclick=async()=>{
+            const r=await net.call('patch_manage',{action:'promote_global',id:item.id});
+            livePatches=r.patches;applyLivePatches();
+            appendOwnerChatMsg({me:false,text:`✅ تم تفعيل المسودة "${item.title}" على التطبيق.`});
+          };
+          btns.append(bApply);
+        }
+        const bDel=document.createElement('button');bDel.className='danger';bDel.style.padding='4px 8px';bDel.textContent='حذف';
+        bDel.onclick=async()=>{
+          const r=await net.call('patch_manage',{action:'remove_patch',id:item.id});
+          livePatches=r.patches;applyLivePatches();
+          appendOwnerChatMsg({me:false,text:`🗑️ تم حذف "${item.title}".`});
+        };
+        btns.append(bDel);
+        row.append(btns);
+        snapBox.append(row);
+      });
+      if(allItems.length)el.append(snapBox);
+    }
+
+    const s=document.createElement('small');
+    s.textContent=new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    el.append(s);
+    f.append(el);
+  });
+  $('#msgs').replaceChildren(f);
+  $('#msgs').scrollTop=1e9;
+}
+
+function openAiChat(){
+  leave();peer=AI_PEER_ID;cid=AI_PEER_ID;
+  $('#hn').textContent=`🤖 ${aiState.name}`;
+  $('#hs').textContent='AI · 12';
+  $('#aiCfgBtn').style.display='inline-block';
+  $('#btnSummonAi').style.display='none';
+  $('#ca').style.display='none';$('#cv').style.display='none';
+  $('#app').classList.add('chat');
+  drawC();
+  const hist=JSON.parse(localStorage.getItem('sz_ai_chat_'+uid)||'[]');
+  if(!hist.length){
+    hist.push({me:false,text:getPersonaGreeting(),ts:Date.now()});
+    localStorage.setItem('sz_ai_chat_'+uid,JSON.stringify(hist));
+  }
+  drawAiMsgs(hist);
+}
+
+function drawAiMsgs(hist){
+  const f=document.createDocumentFragment();
+  hist.forEach((m,idx)=>{
+    const el=document.createElement('div');
+    el.className='m'+(m.me?' me':'');
+    el.style.whiteSpace='pre-wrap';
+    el.textContent=m.text;
+
+    const acts=document.createElement('div');acts.className='m-acts';
+    if(m.me){
+      const bEd=document.createElement('span');bEd.textContent='✏️';
+      bEd.onclick=async()=>{
+        const nw=prompt('عدّل رسالتك:',m.text);
+        if(!nw||!nw.trim())return;
+        hist[idx].text=nw.trim();
+        hist[idx].edited=true;
+        localStorage.setItem('sz_ai_chat_'+uid,JSON.stringify(hist));
+        drawAiMsgs(hist);
+      };
+      acts.append(bEd);
+    }
+    const bDl=document.createElement('span');bDl.textContent='🗑️';
+    bDl.onclick=()=>{
+      hist.splice(idx,1);
+      localStorage.setItem('sz_ai_chat_'+uid,JSON.stringify(hist));
+      drawAiMsgs(hist);
+    };
+    acts.append(bDl);
+
+    const s=document.createElement('small');
+    s.textContent=new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+(m.edited?' · edited':'');
+    el.append(s,acts);
+    f.append(el);
+  });
+  $('#msgs').replaceChildren(f);
+  $('#msgs').scrollTop=1e9;
+}
+
+async function openChat(p){
+  leave();peer=p;cid=[uid,p].sort().join('_');
+  $('#aiCfgBtn').style.display='none';
+  $('#btnSummonAi').style.display='inline-block';
+  $('#ca').style.display='inline-block';$('#cv').style.display='inline-block';
+  const a=names[p]||(names[p]=await net.call('acc',{uid:p}));
+  $('#hn').textContent=a.hiddenName?'💎':`${a.n} (@${a.u})`;
+  renderHeaderSubtitle();
+  $('#app').classList.add('chat');
+  drawC();
+  try{list=(await net.call('hist',{c:cid})).sort((x,y)=>x.ts-y.ts)}catch(e){toast('تعذر تحميل الرسائل')}
+  draw();
+}
+
+async function openGroupChat(g){
+  leave();peer='grp:'+g.id;cid=g.id;
+  $('#aiCfgBtn').style.display='none';
+  $('#btnSummonAi').style.display='inline-block';
+  $('#ca').style.display='none';$('#cv').style.display='none';
+  $('#hn').textContent=`👥 ${g.title}`;
+  renderHeaderSubtitle();
+  $('#app').classList.add('chat');
+  drawC();
+  try{list=(await net.call('hist',{c:cid})).sort((x,y)=>x.ts-y.ts)}catch(e){toast('تعذر تحميل رسائل المجموعة')}
+  draw();
+}
+
+function leave(){
+  if(mode==='c'){V=null;exp=0;seen.clear()}
+  hid.clear();list=[];secretAi=0;hideAiMsgs=0;peerTypingText='';
+  $('#btnSecretAi').style.background='';$('#btnSecretAi').style.color='';
+  $('#btnHideAiMsgs').style.background='';$('#btnHideAiMsgs').style.color='';
+}
+$('#bk').onclick=()=>{
+  if(cid && !cid.startsWith('g_') && peer && peer!==AI_PEER_ID && peer!==AI_OWNER_DEV_ID){
+    net.call('typing',{c:cid,isTyping:false}).catch(()=>{});
+  }
+  leave();peer=null;cid=null;$('#app').classList.remove('chat');$('#msgs').textContent=''
+};
+
+$('#btnSummonAi').onclick=async()=>{
+  if(!cid||!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID)return;
+  const qText=prompt(`🤖 ${aiState.name}:`);
+  if(!qText||!qText.trim())return;
+  try{
+    const ans=await processAiMessage(qText.trim());
+    const combined=`🤖 ${aiState.name}: ${qText.trim()}\n\n💬 ${ans}`;
+    if(cid.startsWith('g_'))await sendGroup('ai_pub',E.encode(combined));
+    else await send('ai_pub',E.encode(combined));
+  }catch(e){toast('تعذر إرسال رد المساعد')}
+};
+
 const noise=s=>[...s.slice(-30,-2)].map(c=>'▒▓░█▚▞#%&@$§'[c.charCodeAt(0)%12]).join('');
 function wave(s){const w=document.createElement('div');w.className='w';[...s.slice(-60,-2)].forEach(c=>{const i=document.createElement('i');i.style.height=(4+c.charCodeAt(0)%24)+'px';w.append(i)});return w}
 function aud(y,t){const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(new Blob([y],{type:t||'audio/webm'}));return a}
-async function unlock(){if(V&&Date.now()<exp)return 1;const pw=await ask('اكتب كلمة السر لعرض الرسالة');if(pw==null)return 0;try{V=await unw(vault.v,await vkey(pw,vs));exp=mode==='c'||mode==='m'?Infinity:Date.now()+mode*6e4;seen.clear();return 1}catch(e){await bad();toast('كلمة السر غلط');return 0}}
-async function press(m){const on=V&&Date.now()<exp&&!hid.has(m.id);if(on){hid.add(m.id);seen.delete(m.id);return draw()}if(!await unlock())return;hid.delete(m.id);draw()}
-async function draw(){const tk=++dt,f=document.createDocumentFragment();let dirty=0;
- for(const m of list){const me=m.f===uid,l=!!m.l,sh=!l||(V&&Date.now()<exp&&!hid.has(m.id)),el=document.createElement('div');el.className='m'+(me?' me':'');let b;
-  try{if(sh){const y=await open(l?V:K,me?m.s:m.r);b=m.k==='a'?aud(y,m.mt):document.createTextNode(D.decode(y));if(l&&!seen.has(m.id)){seen.add(m.id);ops[m.id]=(ops[m.id]||0)+1;dirty=1}}else b=m.k==='a'?wave(m.r):Object.assign(document.createElement('span'),{className:'sc',textContent:noise(m.r)})}catch(e){b=document.createTextNode('⚠︎ تعذر فك التشفير')}
-  const s=document.createElement('small');s.textContent=new Date(m.ts).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+(l?' 🔒':'')+(ops[m.id]?' · 👁 '+ops[m.id]:'');el.append(b,s);
-  if(l){let t;el.onpointerdown=e=>{if(e.target.tagName!=='AUDIO')t=setTimeout(()=>press(m),600)};['up','leave','cancel'].forEach(x=>el['onpointer'+x]=()=>clearTimeout(t));el.oncontextmenu=e=>e.preventDefault()}
-  f.append(el)}
- if(tk!==dt)return;$('#msgs').replaceChildren(f);$('#msgs').scrollTop=1e9;if(dirty)net.call('priv',{k:'ops',v:ops}).catch(()=>{})}
-async function send(k,y){if(!peer||!K)return;const a=names[peer],l=lock?1:0,f=l?'pv':'pk',m={c:cid,k,l,r:await seal(a[f],y),s:await seal(mine[f],y)};if(k==='a')m.mt=mt;await net.call('send',{m})}
-const sendT=async()=>{const v=$('#mi').value.trim();if(!peer)return toast('ضيف صديق بالـ ID واختاره من القايمة الأول');if(!v)return;$('#mi').value='';try{await send('t',E.encode(v))}catch(e){toast('فشل الإرسال: '+e.message)}};
-$('#sd').onclick=sendT;$('#mi').onkeydown=e=>{if(e.key==='Enter')sendT()};
+function mediaEl(y,t,fn){
+  const url=URL.createObjectURL(new Blob([y],{type:t||'application/octet-stream'}));
+  if((t||'').startsWith('video/')){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=url;return v}
+  if((t||'').startsWith('image/')){const img=document.createElement('img');img.src=url;return img}
+  const a=document.createElement('a');a.href=url;a.download=fn||'file';a.className='file-chip';
+  a.textContent=`📄 ${fn||'file'}`;
+  return a;
+}
+
+async function unlock(){
+  if(V&&Date.now()<exp)return 1;
+  const pw=await ask(T('pwPh'));
+  if(pw==null)return 0;
+  try{
+    V=await unw(vault.v,await vkey(pw,vs));
+    exp=mode==='c'||mode==='m'?Infinity:Date.now()+mode*6e4;
+    seen.clear();return 1;
+  }catch(e){await bad();toast('كلمة السر غير صحيحة');return 0}
+}
+async function press(m){
+  const on=V&&Date.now()<exp&&!hid.has(m.id);
+  if(on){hid.add(m.id);seen.delete(m.id);return draw()}
+  if(!await unlock())return;
+  hid.delete(m.id);draw();
+}
+
+async function editRemoteMsg(m,plainText){
+  const nw=prompt('✏️',plainText);
+  if(!nw||!nw.trim()||nw.trim()===plainText)return;
+  const encBytes=E.encode(nw.trim());
+  try{
+    if(cid.startsWith('g_')){
+      const enc=await seal(mine.pk,encBytes);
+      await net.call('edit_msg',{id:m.id,r:enc,s:enc});
+    }else{
+      const a=names[peer],f=m.l?'pv':'pk';
+      await net.call('edit_msg',{id:m.id,r:await seal(a[f],encBytes),s:await seal(mine[f],encBytes)});
+    }
+  }catch(e){toast(e.message)}
+}
+
+async function deleteRemoteMsg(m){
+  if(!confirm('🗑️'))return;
+  try{
+    await net.call('delete_msg',{id:m.id});
+    list=list.filter(x=>x.id!==m.id);
+    draw();
+  }catch(e){toast(e.message)}
+}
+
+async function draw(){
+  const tk=++dt,f=document.createDocumentFragment();let dirty=0;
+  for(const m of list){
+    if(hideAiMsgs && m.k==='ai_pub' && m.f===uid)continue;
+    const me=m.f===uid,l=!!m.l,sh=!l||(V&&Date.now()<exp&&!hid.has(m.id)),el=document.createElement('div');
+    el.className='m'+(me?' me':'')+(m.k==='ai_pub'?' ai-in-chat':'');
+    let b,decodedText='';
+    try{
+      if(sh){
+        const y=await open(l?V:K,me?m.s:m.r);
+        if(m.k==='a')b=aud(y,m.mt);
+        else if(m.k==='f')b=mediaEl(y,m.mt,m.fn);
+        else if(m.k==='st'){b=document.createElement('span');b.className='sticker-big';b.textContent=D.decode(y)}
+        else{
+          decodedText=D.decode(y);
+          const txtEl=document.createElement('div');
+          txtEl.style.whiteSpace='pre-wrap';
+          txtEl.textContent=decodedText;
+          b=txtEl;
+        }
+        if(l&&!seen.has(m.id)){seen.add(m.id);ops[m.id]=(ops[m.id]||0)+1;dirty=1}
+      }else{
+        b=m.k==='a'?wave(m.r):Object.assign(document.createElement('span'),{className:'sc',textContent:noise(m.r)});
+      }
+    }catch(e){b=document.createTextNode('⚠︎')}
+    const senderPrefix=(cid&&cid.startsWith('g_')&&!me&&m.fnName)?`${m.fnName} · `:'';
+    const s=document.createElement('small');
+    s.textContent=senderPrefix+new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+(m.edited?' · *':'')+(l?' 🔒':'')+(ops[m.id]?' · 👁 '+ops[m.id]:'');
+    el.append(b,s);
+
+    if(me || own){
+      const acts=document.createElement('div');acts.className='m-acts';
+      if(me && sh && ['t','ai_pub'].includes(m.k)){
+        const bEd=document.createElement('span');bEd.textContent='✏️';
+        bEd.onclick=()=>editRemoteMsg(m,decodedText);
+        acts.append(bEd);
+      }
+      const bDl=document.createElement('span');bDl.textContent='🗑️';
+      bDl.onclick=()=>deleteRemoteMsg(m);
+      acts.append(bDl);
+      el.append(acts);
+    }
+
+    if(l){
+      let t;el.onpointerdown=e=>{if(!['AUDIO','VIDEO','A','SPAN'].includes(e.target.tagName))t=setTimeout(()=>press(m),600)};
+      ['up','leave','cancel'].forEach(x=>el['onpointer'+x]=()=>clearTimeout(t));
+      el.oncontextmenu=e=>e.preventDefault();
+    }
+    f.append(el);
+  }
+  if(tk!==dt)return;
+  $('#msgs').replaceChildren(f);$('#msgs').scrollTop=1e9;
+  if(dirty)net.call('priv',{k:'ops',v:ops}).catch(()=>{});
+}
+
+async function send(k,y,extra={}){
+  if(!peer||!K)return;
+  const a=names[peer],l=lock?1:0,f=l?'pv':'pk';
+  const m={c:cid,k,l,r:await seal(a[f],y),s:await seal(mine[f],y),...extra};
+  await net.call('send',{m});
+}
+
+async function sendGroup(k,y,extra={}){
+  const grp=groups.find(g=>g.id===cid);
+  if(!grp)return;
+  const pubKey=mine.pk;
+  const enc=await seal(pubKey,y);
+  const m={c:cid,k,l:0,r:enc,s:enc,...extra};
+  await net.call('send',{m});
+}
+
+async function askSecretAi(questionText){
+  const ans=await processAiMessage(questionText);
+  const hist=JSON.parse(localStorage.getItem('sz_ai_chat_'+uid)||'[]');
+  hist.push({me:true,text:`[🕵️] ${questionText}`,ts:Date.now()});
+  hist.push({me:false,text:ans,ts:Date.now()});
+  localStorage.setItem('sz_ai_chat_'+uid,JSON.stringify(hist.slice(-100)));
+  toast(`🕵️ ${aiState.name}: ${ans.slice(0,90)}`);
+}
+
+const sendT=async()=>{
+  const v=$('#mi').value.trim();
+  if(!peer||!v)return;
+  $('#mi').value='';
+  if(cid && peer!==AI_PEER_ID && peer!==AI_OWNER_DEV_ID){
+    net.call('typing',{c:cid,isTyping:false}).catch(()=>{});
+  }
+
+  if(secretAi && peer!==AI_PEER_ID && peer!==AI_OWNER_DEV_ID){
+    await askSecretAi(v);
+    return;
+  }
+
+  if(peer===AI_OWNER_DEV_ID && own){
+    const hist=JSON.parse(localStorage.getItem('sz_owner_dev_chat_'+uid)||'[]');
+    hist.push({me:true,text:v,ts:Date.now()});
+    drawOwnerDevMsgs(hist);
+    const resObj=await processOwnerDevMessage(v);
+    appendOwnerChatMsg({me:false,...resObj});
+    return;
+  }
+
+  if(peer===AI_PEER_ID){
+    const hist=JSON.parse(localStorage.getItem('sz_ai_chat_'+uid)||'[]');
+    hist.push({me:true,text:v,ts:Date.now()});
+    drawAiMsgs(hist);
+    const reply=await processAiMessage(v);
+    hist.push({me:false,text:reply,ts:Date.now()});
+    localStorage.setItem('sz_ai_chat_'+uid,JSON.stringify(hist.slice(-100)));
+    drawAiMsgs(hist);
+    return;
+  }
+
+  try{
+    if(cid&&cid.startsWith('g_'))await sendGroup('t',E.encode(v));
+    else await send('t',E.encode(v));
+  }catch(e){toast(e.message)}
+};
+$('#sd').onclick=sendT;
+$('#mi').oninput=()=>{
+  if(!cid||!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID)return;
+  net.call('typing',{c:cid,isTyping:true}).catch(()=>{});
+};
+$('#mi').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendT()}};
+
+$('#btnSecretAi').onclick=()=>{
+  secretAi=secretAi?0:1;
+  $('#btnSecretAi').style.background=secretAi?'var(--gold)':'';
+  $('#btnSecretAi').style.color=secretAi?'#111':'';
+};
+
+$('#btnHideAiMsgs').onclick=()=>{
+  hideAiMsgs=hideAiMsgs?0:1;
+  $('#btnHideAiMsgs').style.background=hideAiMsgs?'var(--a)':'';
+  $('#btnHideAiMsgs').style.color=hideAiMsgs?'#04140e':'';
+  draw();
+};
+
+$('#btnStickerToggle').onclick=()=>{
+  const sb=$('#stickerBar');
+  sb.style.display=sb.style.display==='flex'?'none':'flex';
+};
+document.querySelectorAll('#stickerBar span').forEach(sp=>{
+  sp.onclick=async()=>{
+    const stChar=sp.textContent;
+    $('#stickerBar').style.display='none';
+    if(!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID)return;
+    try{
+      if(cid&&cid.startsWith('g_'))await sendGroup('st',E.encode(stChar));
+      else await send('st',E.encode(stChar));
+    }catch(e){}
+  };
+});
+
+$('#fl').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file||!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID)return;
+  if(file.size>1.5*1024*1024)return toast('1.5 MB max');
+  try{
+    const buf=new Uint8Array(await file.arrayBuffer());
+    if(cid&&cid.startsWith('g_'))await sendGroup('f',buf,{mt:file.type||'application/octet-stream',fn:file.name});
+    else await send('f',buf,{mt:file.type||'application/octet-stream',fn:file.name});
+  }catch(err){toast(err.message)}
+};
+
 $('#lk').onclick=()=>{lock=lock?0:1;$('#lk').textContent=lock?'🔒':'🔓';$('#lk').style.background=lock?'var(--a)':''};
-$('#mc').onclick=async()=>{if(rec){rec.stop();return}if(!peer)return toast('اختار صديق الأول');try{const s=await gum({audio:true}),ch=[];rec=new MediaRecorder(s,{audioBitsPerSecond:16000});mt=rec.mimeType;rec.ondataavailable=e=>ch.push(e.data);
- rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());clearTimeout(rt);rec=null;$('#mc').textContent='🎤';try{await send('a',new Uint8Array(await new Blob(ch).arrayBuffer()))}catch(e){toast('فشل إرسال الصوت: '+e.message)}};
- rec.start();$('#mc').textContent='⏹';rt=setTimeout(()=>rec&&rec.stop(),20000)}catch(e){toast(mediaErr(e))}};
-$('#gs').onclick=()=>{$('#sm').value=mode;$('#sl').textContent='محاولات كلمة سر خاطئة: '+(sec.bad||0);$('#st').showModal()};
+$('#mc').onclick=async()=>{
+  if(rec){rec.stop();return}
+  if(!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID)return;
+  try{
+    const s=await gum({audio:true}),ch=[];
+    rec=new MediaRecorder(s,{audioBitsPerSecond:16000});mt=rec.mimeType;
+    rec.ondataavailable=e=>ch.push(e.data);
+    rec.onstop=async()=>{
+      s.getTracks().forEach(t=>t.stop());clearTimeout(rt);rec=null;$('#mc').textContent='🎤';
+      try{
+        const raw=new Uint8Array(await new Blob(ch).arrayBuffer());
+        if(cid&&cid.startsWith('g_'))await sendGroup('a',raw,{mt});
+        else await send('a',raw,{mt});
+      }catch(e){}
+    };
+    rec.start();$('#mc').textContent='⏹';rt=setTimeout(()=>rec&&rec.stop(),20000);
+  }catch(e){toast(mediaErr(e))}
+};
+
+$('#gs').onclick=()=>{
+  applyAppLanguage(appLang);
+  $('#sm').value=mode;
+  $('#photoOpt').checked=photoEnabled();
+  $('#cmpStatus').textContent='';
+  const pBox=$('#secPhotos');pBox.textContent='';
+  Object.keys(sec).filter(k=>k[0]==='p').forEach(k=>{
+    const img=document.createElement('img');img.src=sec[k];img.style.height='60px';img.style.borderRadius='8px';
+    pBox.append(img);
+  });
+  $('#st').showModal();
+};
 $('#sx').onclick=()=>$('#st').close();
+$('#appLangSelect').onchange=e=>{
+  applyAppLanguage(e.target.value);
+  drawC();
+};
 $('#sm').onchange=()=>{mode=$('#sm').value;try{localStorage.setItem('sz_m',mode)}catch(e){}};
 $('#rl').onclick=()=>{V=null;exp=0;seen.clear();hid.clear();draw();$('#st').close()};
-$('#ic').onclick=async()=>{try{const r=await net.call('invite',{});$('#ico').textContent=r.code;navigator.clipboard&&navigator.clipboard.writeText(r.code).catch(()=>{})}catch(e){toast(e.message)}};
-function tile(id,s,mu){let v=vids[id];if(!v){v=vids[id]=document.createElement('video');v.autoplay=v.playsInline=true;$('#vs').append(v)}v.muted=!!mu;v.srcObject=s;v.play&&v.play().catch(()=>{})}
+$('#photoOpt').onchange=async()=>{
+  const on=$('#photoOpt').checked;
+  localStorage.setItem('sz_photo_opt',on?'1':'0');
+  if(on){try{const s=await gum({video:true});s.getTracks().forEach(t=>t.stop())}catch(e){toast(mediaErr(e))}}
+};
+
+$('#btnSendComplaint').onclick=async()=>{
+  const contact=$('#cmpContact').value.trim();
+  const message=$('#cmpText').value.trim();
+  try{
+    await net.call('submit_complaint',{contact,message});
+    $('#cmpText').value='';
+    $('#cmpStatus').textContent=T('complaintSent');
+  }catch(e){$('#cmpStatus').textContent=e.message}
+};
+
+$('#btnViewComplaints').onclick=async()=>{
+  try{
+    const listCmp=await net.call('get_complaints',{});
+    const box=$('#adminList');box.textContent='';
+    if(!listCmp.length)box.innerHTML='<p class="mu">لا توجد شكاوى حالياً.</p>';
+    listCmp.forEach(item=>{
+      const card=document.createElement('div');card.className='user-card';
+      card.innerHTML=`
+        <div><b>${item.fromName}</b> <small class="mu">(@${item.fromUser||''})</small></div>
+        <div>${item.message}</div>
+        <small class="mu">${item.contact||''} · ${new Date(item.ts).toLocaleString()}</small>
+      `;
+      box.append(card);
+    });
+    $('#adminDlg').showModal();
+  }catch(e){toast(e.message)}
+};
+
+$('#btnNotif').onclick=async()=>{
+  const res=await requestAllPermissionsFlow();
+  toast(res.notifOk?'OK':'OFF');
+};
+$('#btnLogout').onclick=async()=>{
+  const tok=localStorage.getItem('sz_session');
+  await net.call('logout_session',{sessionToken:tok}).catch(()=>{});
+  localStorage.removeItem('sz_session');
+  localStorage.removeItem('sz_vault_local');
+  uid=null;K=null;V=null;own=false;platinum=false;hideName=false;
+  document.body.classList.remove('platinum');
+  $('#st').close();
+  lg();
+};
+
+$('#btnActivateOwner').onclick=async()=>{
+  const code=$('#owCodeInp').value.trim();
+  if(!code)return;
+  try{
+    const r=await net.call('promote_owner',{ownerCode:code,platinum:true,hideName:true});
+    own=true;platinum=r.platinum;hideName=r.hideName;
+    if(r.patches)livePatches=r.patches;
+    applyThemeUI();drawC();
+    toast('💎 PLATINUM');
+  }catch(e){toast(e.message)}
+};
+$('#btnTogglePlat').onclick=async()=>{
+  try{
+    const next=!platinum;
+    const r=await net.call('set_platinum',{platinum:next,hideName:next});
+    platinum=r.platinum;hideName=r.hideName;
+    applyThemeUI();drawC();
+  }catch(e){toast(e.message)}
+};
+
+$('#btnAdmin').onclick=async()=>{
+  try{
+    const users=await net.call('admin_users',{});
+    const box=$('#adminList');box.textContent='';
+    users.forEach(u=>{
+      const card=document.createElement('div');card.className='user-card';
+      card.innerHTML=`
+        <div style="display:flex;justify-content:space-between">
+          <b>${u.n} (@${u.u}) ${u.owner?'👑':''}</b>
+          <span style="color:${u.banned?'#ff5c5c':'#2ad19a'}">${u.banned?'BANNED':(u.online?'ONLINE':'OFFLINE')}</span>
+        </div>
+        <div>📱 ${u.phone||''}</div>
+        <div>📧 ${u.email||''}</div>
+        <div>📘 ${u.facebook||''}</div>
+        <div class="mu">💻 ${u.lastDevice||''}</div>
+      `;
+      if(!u.owner){
+        const btn=document.createElement('button');
+        btn.className=u.banned?'g':'danger';
+        btn.textContent=u.banned?'UNBAN':'BAN';
+        btn.onclick=async()=>{
+          await net.call('ban_user',{uid:u.uid,banned:!u.banned});
+          $('#btnAdmin').click();
+        };
+        card.append(btn);
+      }
+      box.append(card);
+    });
+    $('#adminDlg').showModal();
+  }catch(e){toast(e.message)}
+};
+$('#adminClose').onclick=()=>$('#adminDlg').close();
+
+function renderAiOptions(){
+  const sel=$('#aiSelect');sel.textContent='';
+  const all=[...DEFAULT_PERSONAS,...(aiState.customPersonas||[])];
+  all.forEach(p=>{
+    const o=document.createElement('option');
+    o.value=p.name+'|'+p.gender;
+    o.textContent=`${p.name} (${p.gender==='female'?T('genderF'):T('genderM')})`;
+    if(p.name===aiState.name)o.selected=true;
+    sel.append(o);
+  });
+}
+$('#aiCfgBtn').onclick=()=>{applyAppLanguage(appLang);renderAiOptions();$('#aiDlg').showModal()};
+$('#aiDlgClose').onclick=()=>$('#aiDlg').close();
+$('#btnAddCustomAi').onclick=()=>{
+  const name=$('#customAiName').value.trim();
+  const gender=$('#customAiGender').value;
+  if(!name)return;
+  aiState.customPersonas=aiState.customPersonas||[];
+  aiState.customPersonas.push({name,gender});
+  aiState.name=name;aiState.gender=gender;
+  $('#customAiName').value='';
+  renderAiOptions();
+};
+$('#btnSaveAiCfg').onclick=()=>{
+  const [name,gender]=$('#aiSelect').value.split('|');
+  aiState.name=name;aiState.gender=gender;
+  saveAiState();
+  $('#aiDlg').close();
+  drawC();
+  if(peer===AI_OWNER_DEV_ID)openOwnerDevChat();
+  else openAiChat();
+};
+
+function tile(id,s,mu){
+  let v=vids[id];
+  if(!v){v=vids[id]=document.createElement('video');v.autoplay=v.playsInline=true;$('#vs').append(v)}
+  v.muted=!!mu;v.srcObject=s;v.play&&v.play().catch(()=>{});
+}
 function untile(id){vids[id]&&vids[id].remove();delete vids[id]}
-function hang(){Object.values(pcs).forEach(p=>p.close());pcs={};lm&&lm.getTracks().forEach(t=>t.stop());lm=null;crn&&net.call('leave',{rn:crn}).catch(()=>{});crn=null;Object.keys(vids).forEach(untile);$('#call').style.display='none'}
+function hang(){
+  stopRingtone();
+  Object.values(pcs).forEach(p=>p.close());pcs={};
+  lm&&lm.getTracks().forEach(t=>t.stop());lm=null;
+  crn&&net.call('leave',{rn:crn}).catch(()=>{});crn=null;
+  Object.keys(vids).forEach(untile);$('#call').style.display='none';
+}
 const emit=d=>net.call('sig',{rn:crn,d}).catch(()=>{});
-function mk(f){pcs[f]&&pcs[f].close();const pc=new RTCPeerConnection({iceServers:ICE});pcs[f]=pc;lm.getTracks().forEach(t=>pc.addTrack(t,lm));pc.onicecandidate=e=>e.candidate&&emit({to:f,t:'c',d:e.candidate.toJSON()});pc.ontrack=e=>tile(f,e.streams[0]);pc.onconnectionstatechange=()=>['failed','closed'].includes(pc.connectionState)&&untile(f);return pc}
-async function sg(f,d){let pc=pcs[f];
- if(d.t==='hi'){pc=mk(f);await pc.setLocalDescription(await pc.createOffer());return emit({to:f,t:'o',d:JSON.stringify(pc.localDescription)})}
- if(d.t==='o'){pc=mk(f);await pc.setRemoteDescription(JSON.parse(d.d));await pc.setLocalDescription(await pc.createAnswer());return emit({to:f,t:'a',d:JSON.stringify(pc.localDescription)})}
- if(!pc)return;if(d.t==='a')await pc.setRemoteDescription(JSON.parse(d.d));if(d.t==='c')await pc.addIceCandidate(d.d)}
-async function startCall(v,rn,ring){if(crn)return;try{lm=await gum({audio:true,video:v})}catch(e){return toast(mediaErr(e))}
- $('#call').style.display='flex';tile('me',lm,1);try{await net.call('join',{rn});crn=rn}catch(e){hang();return toast('تعذر بدء المكالمة: '+e.message)}
- emit({t:'hi'});if(ring)net.call('ring',{to:peer,rn,v}).catch(()=>{})}
-async function call(v){if(!peer)return toast('اختار صديق الأول');startCall(v,'c'+hexb(await S.digest('SHA-256',E.encode(cid))).slice(0,40),1)}
-$('#ca').onclick=()=>call(false);$('#cv').onclick=()=>call(true);$('#hu').onclick=hang;
-document.addEventListener('click',e=>{const b=e.target.closest('.eye');if(b){const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';i.focus()}});
-$('#tm').onclick=()=>lm&&lm.getAudioTracks().forEach(t=>t.enabled=!t.enabled);$('#tc').onclick=()=>lm&&lm.getVideoTracks().forEach(t=>t.enabled=!t.enabled);
-if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('/sw.js').catch(()=>{});
-net.conn().then(lg).catch(()=>gate('<p>تعذر الاتصال بالسيرفر.</p>'));
-</script></body></html>
+
+function mk(f){
+  pcs[f]&&pcs[f].close();
+  const pc=new RTCPeerConnection({iceServers:ICE});
+  pcs[f]=pc;
+  lm.getTracks().forEach(t=>pc.addTrack(t,lm));
+  pc.onicecandidate=e=>e.candidate&&emit({to:f,t:'c',d:e.candidate.toJSON()});
+  pc.ontrack=e=>{
+    const stream=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
+    tile(f,stream,false);
+  };
+  pc.onconnectionstatechange=()=>['failed','closed'].includes(pc.connectionState)&&untile(f);
+  return pc;
+}
+
+async function sg(f,d){
+  let pc=pcs[f];
+  if(d.t==='hi'){
+    pc=mk(f);
+    await pc.setLocalDescription(await pc.createOffer());
+    return emit({to:f,t:'o',d:JSON.stringify(pc.localDescription)});
+  }
+  if(d.t==='o'){
+    pc=mk(f);
+    await pc.setRemoteDescription(JSON.parse(d.d));
+    await pc.setLocalDescription(await pc.createAnswer());
+    return emit({to:f,t:'a',d:JSON.stringify(pc.localDescription)});
+  }
+  if(!pc)return;
+  if(d.t==='a')await pc.setRemoteDescription(JSON.parse(d.d));
+  if(d.t==='c')await pc.addIceCandidate(d.d);
+}
+
+async function startCall(v,rn,ring){
+  if(crn)return;
+  try{lm=await gum({audio:true,video:v})}catch(e){return toast(mediaErr(e))}
+  $('#call').style.display='flex';
+  tile('me',lm,true);
+  try{await net.call('join',{rn});crn=rn}catch(e){hang();return toast('تعذر بدء المكالمة')}
+  emit({t:'hi'});
+  if(ring)net.call('ring',{to:peer,rn,v}).catch(()=>{});
+}
+async function call(v){
+  if(!peer||peer===AI_PEER_ID||peer===AI_OWNER_DEV_ID||(cid&&cid.startsWith('g_')))return;
+  startCall(v,'c'+hexb(await S.digest('SHA-256',E.encode(cid))).slice(0,40),1);
+}
+$('#ca').onclick=()=>call(false);
+$('#cv').onclick=()=>call(true);
+$('#hu').onclick=hang;
+$('#tm').onclick=()=>lm&&lm.getAudioTracks().forEach(t=>t.enabled=!t.enabled);
+$('#tc').onclick=()=>lm&&lm.getVideoTracks().forEach(t=>t.enabled=!t.enabled);
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.eye');
+  if(b){const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';i.focus()}
+});
+
+applyAppLanguage(appLang);
+
+(async()=>{
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    try{swReg=await navigator.serviceWorker.register('/sw.js')}catch(e){}
+  }
+  try{
+    await net.conn();
+    lg();
+  }catch(e){gate('<p style="text-align:center">تعذر الاتصال بالسيرفر، أعد تحميل الصفحة.</p>')}
+})();
+</script>
+</body>
+</html>
